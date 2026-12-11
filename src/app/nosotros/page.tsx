@@ -56,25 +56,36 @@ export default function NosotrosPage() {
           <aside className="lg:col-span-4 lg:sticky lg:top-28">
             <div data-revelar className="rule-top pt-6">
               <p className="mt-3 font-display text-xl text-forest-900">
-                Asociación de Peritos y Técnicos Superiores Forestales de
-                Venezuela
+                Asociación de Peritos, Técnicos Superiores Forestales y
+                Ambientales y Afines de Venezuela
               </p>
             </div>
             <dl data-secuencia className="mt-8 space-y-5 text-sm">
               <div>
                 <dt className="text-xs text-muted">
-                  Fundación
+                  Fundación del gremio
                 </dt>
                 <dd className="mt-1 font-display text-lg text-forest-800">
-                  1948
+                  1958 · Maracay
                 </dd>
                 <dd className="text-xs text-muted">
-                  Decreto de Rómulo Gallegos
+                  Nacida como APERFORVEN, Asociación de Peritos Forestales de Venezuela
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted">
-                  Sede histórica
+                  Escuela de origen
+                </dt>
+                <dd className="mt-1 text-forest-900">
+                  1946 · Escuela de Capacitación Forestal
+                </dd>
+                <dd className="text-xs text-muted">
+                  Adscrita a la Universidad de Los Andes desde 1953
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted">
+                  Sede académica
                 </dt>
                 <dd className="mt-1 text-forest-900">
                   ETSUFOR, Universidad de Los Andes
@@ -102,16 +113,18 @@ export default function NosotrosPage() {
 
             <div data-secuencia className="font-prose prose-measure mt-8 space-y-6 text-foreground/85">
               <p className="text-xl">
-                APERTESUFORAVEN es la Asociación de Peritos y Técnicos
-                Superiores Forestales de Venezuela: la organización gremial
-                que agrupa a los profesionales técnicos del área forestal en
-                el país.
+                APERTESUFORAVEN es la Asociación de Peritos, Técnicos
+                Superiores Forestales y Ambientales y Afines de Venezuela: la
+                organización gremial fundada en 1958 en Maracay para agrupar a
+                los peritos forestales del país y que, desde 1986, integra
+                también a los técnicos superiores forestales y ambientales.
               </p>
               <p className="leading-relaxed">
-                Está históricamente vinculada a los egresados de la Escuela
-                Técnica Superior Forestal de la Universidad de Los Andes
-                (ULA), en Mérida, y hoy agrupa a socios de todo el territorio
-                nacional organizados en seccionales regionales.
+                Está históricamente vinculada a los egresados de la escuela
+                forestal de la Universidad de Los Andes (ULA), en Mérida —
+                nacida como Escuela de Capacitación Forestal en 1946 y adscrita
+                a la universidad desde 1953— y hoy agrupa a socios de todo el
+                territorio nacional organizados en seccionales regionales.
               </p>
               <p className="leading-relaxed">
                 Esta plataforma moderniza la gestión del gremio: un
@@ -144,8 +157,14 @@ export default function NosotrosPage() {
             {/* CTA */}
             <div data-revelar className="mt-16 flex flex-wrap items-center gap-4 border-t border-rule pt-8">
               <Link
-                href="/directorio"
+                href="/presidentes"
                 className="inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
+              >
+                Conocer a los presidentes
+              </Link>
+              <Link
+                href="/directorio"
+                className="inline-flex items-center gap-2 rounded-md border border-forest-800 px-6 py-3 text-sm font-semibold text-forest-900 transition hover:bg-forest-100"
               >
                 Buscar en el directorio
               </Link>

@@ -73,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li><Link href="/registro" className="hover:text-white">Censo gremial</Link></li>
                   <li><Link href="/directorio" className="hover:text-white">Directorio público</Link></li>
                   <li><Link href="/seccionales" className="hover:text-white">Seccionales</Link></li>
+                  <li><Link href="/presidentes" className="hover:text-white">Presidentes</Link></li>
                   <li><Link href="/nosotros" className="hover:text-white">Nosotros</Link></li>
                   <li><Link href="/blog" className="hover:text-white">Blog forestal</Link></li>
                   <li><Link href="/login" className="hover:text-white">Entrar a mi panel</Link></li>
