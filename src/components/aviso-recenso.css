@@ -33,9 +33,9 @@ html:has(.aviso-recenso[open]) { overflow: hidden; }
   line-height: 1;
   cursor: pointer;
 }
-.aviso-recenso-texto { padding: clamp(1.25rem, 5vw, 2.25rem); }
+.aviso-recenso-texto { container-type: inline-size; padding: clamp(1.25rem, 5vw, 2.25rem); }
 .aviso-recenso-texto h2 {
-  font-size: clamp(1.75rem, 5.75vw, 2.5rem);
+  font-size: clamp(1.125rem, 8.75cqi, 2.5rem);
   font-weight: 800;
   text-wrap: balance;
 }

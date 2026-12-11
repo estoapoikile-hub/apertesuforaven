@@ -35,7 +35,7 @@ export function AvisoRecenso() {
         <button type="button" className="aviso-recenso-cerrar" aria-label="Cerrar aviso de recenso"
           onClick={() => dialogo.current?.close()}><span aria-hidden="true">×</span></button>
         <div className="aviso-recenso-texto">
-          <h2 id="titulo-aviso-recenso">¿Ya perteneces a Apertesuforaven?</h2>
+          <h2 id="titulo-aviso-recenso">¿Ya perteneces a APERTESUFORAVEN?</h2>
           <p id="descripcion-aviso-recenso">Marca «Re censo» en la ficha del censo gremial y actualiza tus datos sin costo.</p>
           <Link href="/registro" className="aviso-recenso-enlace" onNavigate={() => dialogo.current?.close()}>
             Haz clic aquí y completa tu censo
