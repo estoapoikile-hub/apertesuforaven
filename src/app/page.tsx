@@ -92,13 +92,6 @@ export default function Home() {
           >
             Los técnicos que miden, cuidan y defienden el bosque venezolano.
           </p>
-          <p
-            className="aparecer mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-white/80"
-            style={{ animationDelay: "0.3s" }}
-          >
-            Somos el gremio de los egresados de la escuela forestal de Mérida,
-            fundada por decreto de Rómulo Gallegos en&nbsp;1948.
-          </p>
           <div className="aparecer portada-acciones mt-10" style={{ animationDelay: "0.3s" }}>
             <Link
               href="/registro"
