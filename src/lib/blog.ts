@@ -84,17 +84,17 @@ export const entradas: EntradaBlog[] = [
   },
   {
     slug: "preparar-la-ficha-gremial",
-    titulo: "Cómo preparar tu ficha para el recenso o el nuevo ingreso",
+    titulo: "Cómo preparar tu ficha para el censo gremial",
     tema: "Vida gremial",
-    resumen: "Qué trámite elegir, qué documento tener a mano y cómo contar tu experiencia forestal con ejemplos que quepan en el formulario.",
+    resumen: "Cuándo marcar «Re censo», qué documento tener a mano y cómo contar tu experiencia forestal con ejemplos que quepan en el formulario.",
     imagen: "/forestal/colinas-boscosas.webp",
     alt: "Panorámica de colinas cubiertas de bosque",
     posicion: "50% 16%",
     secciones: [
       {
-        titulo: "Elige el trámite que te corresponde",
+        titulo: "Marca «Re censo» solo si ya eres socio",
         parrafos: [
-          "Si ya eres parte de APERTESUFORAVEN y quieres actualizar tus datos, elige «Recenso». Puedes indicar tu número de socio si lo tienes a mano. Si solicitas incorporarte por primera vez, elige «Nuevo ingreso». En ese caso puedes contar cómo conociste la asociación.",
+          "La ficha del censo sirve para dos trámites. Si ya eres parte de APERTESUFORAVEN y quieres actualizar tus datos, marca la casilla «Re censo»: no requiere pago y puedes indicar tu número de socio si lo tienes a mano. Si solicitas incorporarte por primera vez, deja la casilla sin marcar: la ficha se toma como solicitud de nuevo ingreso y puedes contar cómo conociste la asociación.",
           "Antes de empezar, reúne tu cédula, el año de graduación y una copia legible del título en PDF, JPG o PNG de hasta 3 MB. El formulario también pide tu edad, ubicación actual, correo electrónico y teléfono. Comprueba que sigues teniendo acceso a los datos de contacto que vas a escribir.",
         ],
       },
@@ -109,12 +109,12 @@ export const entradas: EntradaBlog[] = [
         titulo: "Aclara tu disponibilidad y conserva la referencia",
         parrafos: [
           "La ficha distingue tu situación laboral, la posibilidad de empezar a trabajar de inmediato y la prestación de asesorías. Puedes tener un empleo y ofrecer consultorías puntuales. Responde cada pregunta según tus condiciones actuales.",
-          "Al guardar la ficha recibirás una referencia. Consérvala para consultar el trámite. El aporte equivale a USD 5 en bolívares a la tasa del BCV del día. Cuando la página muestre el importe y los datos de Pago Móvil, podrás hacer la transferencia desde tu banco. Después, usa el botón de WhatsApp y adjunta el comprobante para que tesorería lo revise.",
+          "Al guardar la ficha recibirás una referencia. Consérvala para consultar el trámite. Si marcaste «Re censo», no hay pago pendiente. Para el nuevo ingreso, el aporte equivale a USD 5 en bolívares a la tasa del BCV del día: cuando la página muestre el importe y los datos de Pago Móvil, podrás hacer la transferencia desde tu banco. Después, usa el botón de WhatsApp y adjunta el comprobante para que tesorería lo revise.",
         ],
       },
     ],
     fuentes: [
-      { nombre: "APERTESUFORAVEN · Abrir el registro gremial", url: "/registro" },
+      { nombre: "APERTESUFORAVEN · Abrir el censo gremial", url: "/registro" },
     ],
   },
 ];

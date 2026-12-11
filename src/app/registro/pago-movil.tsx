@@ -16,7 +16,7 @@ async function consultarPago(signal?: AbortSignal): Promise<Pago | null> {
   return pago ?? null;
 }
 
-function urlComprobante(recibo: Recibo, pago: Pago) {
+function urlComprobante(recibo: Pick<Recibo, "referencia" | "tipo">, pago: Pago) {
   const texto = [
     "Hola, envío mi comprobante de Pago Móvil para la revisión de mi solicitud de " + (recibo.tipo === "recenso" ? "recenso." : "nuevo ingreso."),
     "Referencia de solicitud: " + recibo.referencia + ".",
@@ -170,7 +170,7 @@ export function PagoMovil({ recibo: { referencia, tipo }, reiniciar }: { recibo:
       )}
       {consulta.estado === "pendiente" && aviso && <p role="status" className="registro-nota">{aviso}</p>}
       {consulta.estado === "pendiente" && anterior && <p className="registro-nota"><button type="button" className="registro-enlace" onClick={() => void comprobar({ cotizacion: anterior, anterior: true })}>Ya transferí Bs. {bolivares.format(anterior.monto)} con los datos anteriores. Enviar ese comprobante por WhatsApp.</button></p>}
-      <button className="registro-enlace" type="button" onClick={reiniciar}>Iniciar otro trámite</button>
+      <button className="registro-enlace" type="button" onClick={reiniciar}>Iniciar otro censo</button>
     </>
   );
 }

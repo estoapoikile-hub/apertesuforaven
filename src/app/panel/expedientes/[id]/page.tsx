@@ -28,7 +28,7 @@ async function Ficha({ params }: Propiedades) {
       <h2 className="text-2xl text-forest-950">Identificación y trámite</h2>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[
-          ["Trámite", esRecenso ? "Recenso" : "Nuevo ingreso"],
+          ["Trámite", esRecenso ? "Re censo" : "Nuevo ingreso"],
           s.tramite.tipo === "recenso" ? ["Número de socio", s.tramite.numeroSocio] : ["Cómo conoció la asociación", s.tramite.origen],
           ["Cédula", s.cedula], ["Edad", `${s.edad} años`], ["Ubicación actual", s.ubicacion],
           ["Correo electrónico", s.correo], ["Teléfono de contacto", s.telefono],

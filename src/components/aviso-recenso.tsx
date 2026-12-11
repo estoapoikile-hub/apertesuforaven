@@ -36,9 +36,9 @@ export function AvisoRecenso() {
           onClick={() => dialogo.current?.close()}><span aria-hidden="true">×</span></button>
         <div className="aviso-recenso-texto">
           <h2 id="titulo-aviso-recenso">¿Ya perteneces a Apertesuforaven?</h2>
-          <p id="descripcion-aviso-recenso">Haz tu recenso ahora y disfruta de todos los beneficios de nuestra plataforma.</p>
-          <Link href="/registro/recenso" className="aviso-recenso-enlace" onNavigate={() => dialogo.current?.close()}>
-            Haz clic aquí y comienza tu registro
+          <p id="descripcion-aviso-recenso">Marca «Re censo» en la ficha del censo gremial y actualiza tus datos sin costo.</p>
+          <Link href="/registro" className="aviso-recenso-enlace" onNavigate={() => dialogo.current?.close()}>
+            Haz clic aquí y completa tu censo
           </Link>
         </div>
       </div>

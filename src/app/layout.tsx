@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <div>
                 <p className="text-sm font-semibold text-gold-500">Plataforma</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  <li><Link href="/registro" className="hover:text-white">Recenso y nuevo ingreso</Link></li>
+                  <li><Link href="/registro" className="hover:text-white">Censo gremial</Link></li>
                   <li><Link href="/directorio" className="hover:text-white">Directorio público</Link></li>
                   <li><Link href="/seccionales" className="hover:text-white">Seccionales</Link></li>
                   <li><Link href="/nosotros" className="hover:text-white">Nosotros</Link></li>

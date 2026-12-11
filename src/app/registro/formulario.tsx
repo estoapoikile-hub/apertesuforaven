@@ -1,5 +1,5 @@
 import { useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import type { Recibo, Tipo } from "./registro";
+import type { Recibo } from "./registro";
 
 const opcionesSiNo = [["si", "Sí"], ["no", "No"]];
 
@@ -44,7 +44,8 @@ function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return <fieldset className="registro-grupo"><legend data-revelar>{titulo}</legend><div>{children}</div></fieldset>;
 }
 
-export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: () => void; recibido: (recibo: Recibo) => void }) {
+export function Formulario({ recibido }: { recibido: (recibo: Recibo) => void }) {
+  const [recenso, setRecenso] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   const solicitud = useRef("");
@@ -62,7 +63,8 @@ export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: (
       tituloArchivo.current?.focus();
       return;
     }
-    datos.set("tipo", tipo);
+    const tramite = recenso ? "recenso" : "nuevo-ingreso";
+    datos.set("tipo", tramite);
     datos.set("cedula", datos.get("tipoDocumento") + "-" + datos.get("numeroDocumento"));
     datos.delete("tipoDocumento");
     datos.delete("numeroDocumento");
@@ -78,7 +80,7 @@ export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: (
         setError(respuesta?.error || "No pudimos guardar tu solicitud. Tus datos siguen en el formulario. Vuelve a intentarlo.");
         return;
       }
-      recibido({ referencia: respuesta.referencia, tipo });
+      recibido({ referencia: respuesta.referencia, tipo: tramite, requierePago: tramite === "nuevo-ingreso" });
     } catch {
       setError("Revisa tu conexión y vuelve a enviar el formulario. Tus datos siguen aquí.");
     } finally {
@@ -90,9 +92,15 @@ export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: (
   return (
     <form onSubmit={enviar} className="registro-formulario">
       <fieldset disabled={enviando} className="registro-contenedor">
-        <button className="registro-enlace" type="button" onClick={() => { solicitud.current = ""; cambiar(); }}>
-          Cambiar a {tipo === "recenso" ? "nuevo ingreso" : "recenso"}
-        </button>
+        <div className="registro-recenso">
+          <label className="registro-recenso-check">
+            <input type="checkbox" checked={recenso} onChange={(event) => { solicitud.current = ""; setRecenso(event.target.checked); }} />
+            <span><strong>Re censo</strong> — ya soy socio y solo actualizo mis datos</span>
+          </label>
+          <p className="registro-recenso-ayuda">{recenso
+            ? "Vas a actualizar tu ficha de socio existente. Este censo no requiere pago."
+            : "Sin marcar, la ficha se toma como solicitud de nuevo ingreso: al guardar te mostramos los datos del Pago Móvil (USD 5)."}</p>
+        </div>
         <Grupo titulo="Identificación y contacto">
           <Campo name="nombre" etiqueta="Nombres y apellidos" autoComplete="name" maxLength={160} />
           <div className="registro-campo">
@@ -106,7 +114,7 @@ export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: (
           <Campo name="ubicacion" etiqueta="Ubicación actual" placeholder="Ciudad, estado y país" maxLength={240} />
           <Campo name="correo" etiqueta="Correo electrónico" type="email" autoComplete="email" maxLength={254} />
           <Campo name="telefono" etiqueta="Teléfono de contacto" type="tel" autoComplete="tel" minLength={7} maxLength={40} />
-          {tipo === "recenso"
+          {recenso
             ? <Campo key="numeroSocio" name="numeroSocio" etiqueta="Número de socio (opcional)" maxLength={60} required={false} />
             : <Campo key="origen" name="origen" etiqueta="¿Cómo conociste la asociación? (opcional)" maxLength={200} required={false} />}
         </Grupo>
@@ -133,9 +141,11 @@ export function Formulario({ tipo, cambiar, recibido }: { tipo: Tipo; cambiar: (
           <Opciones name="disponibilidad" titulo="¿Puedes empezar a trabajar de inmediato?" opciones={opcionesSiNo} />
           <Opciones name="consultorias" titulo="¿Ofreces consultorías o asesorías?" opciones={opcionesSiNo} />
         </Grupo>
-        <p className="registro-nota">La asociación usará estos datos y la copia de tu título para revisar tu solicitud. El siguiente paso es el Pago Móvil por el equivalente a USD 5.</p>
+        <p className="registro-nota">{recenso
+          ? "La asociación usará estos datos y la copia de tu título para actualizar tu ficha de socio. No requiere pago."
+          : "La asociación usará estos datos y la copia de tu título para revisar tu solicitud. El siguiente paso es el Pago Móvil por el equivalente a USD 5."}</p>
         {error && <p className="registro-error" role="alert">{error}</p>}
-        <button className="registro-accion" type="submit">{enviando ? "Guardando solicitud…" : "Guardar y continuar al pago"}</button>
+        <button className="registro-accion" type="submit">{enviando ? "Guardando solicitud…" : recenso ? "Guardar censo" : "Guardar y continuar al pago"}</button>
       </fieldset>
     </form>
   );

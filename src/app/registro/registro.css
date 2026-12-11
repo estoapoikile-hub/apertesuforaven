@@ -46,7 +46,7 @@
     pointer-events: none;
     animation: confirmar-paso .38s ease-out both;
   }
-  .registro-elecciones button, .registro-accion {
+  .registro-recenso-check input, .registro-accion {
     transition: background-color .15s ease-out, border-color .15s ease-out;
   }
 }
@@ -55,22 +55,20 @@
   to { opacity: 0; transform: scale(1.25); }
 }
 .registro-intro { max-width: 58ch; margin: 1rem 0 2rem; color: var(--muted); line-height: 1.65; }
-.registro-elecciones { display: grid; gap: 1rem; }
-.registro-elecciones button {
-  display: grid;
-  gap: .45rem;
-  align-content: start;
-  text-align: left;
-  padding: clamp(1.25rem, 3vw, 2rem);
+.registro-recenso {
+  max-width: 40rem;
+  margin-block: 0 2rem;
+  padding: 1.1rem 1.25rem;
   background: var(--paper);
   border: .08rem solid var(--forest-200);
   border-left: .32rem solid var(--forest-800);
   border-radius: .45rem;
-  cursor: pointer;
 }
-.registro-elecciones button:hover, .registro-elecciones button:focus-visible { background: var(--sand); border-color: var(--forest-800); }
-.registro-elecciones strong { font-size: clamp(1.25rem, 3vw, 1.65rem); font-weight: 800; }
-.registro-elecciones button span { max-width: 34ch; color: var(--muted); font-size: .95rem; }
+.registro-recenso-check { display: flex; align-items: baseline; gap: .55rem; font-size: 1.05rem; cursor: pointer; }
+.registro-recenso-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--forest-800); cursor: pointer; }
+.registro-recenso-check strong { font-weight: 800; }
+.registro-recenso-check span { color: var(--forest-950); }
+.registro-recenso-ayuda { margin-top: .45rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .registro-preparacion, .registro-nota { max-width: 68ch; margin-block: 1.5rem; line-height: 1.65; font-size: .925rem; color: var(--muted); }
 .registro-preparacion strong { color: var(--forest-950); font-weight: 600; }
 .registro-enlace { color: var(--forest-800); font-size: .925rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
@@ -123,6 +121,6 @@
 .registro-pago dd { font-weight: 600; overflow-wrap: anywhere; }
 .registro-pago .registro-accion { margin-top: 1.25rem; }
 @container (min-width: 37rem) {
-  .registro-elecciones, .registro-grupo > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registro-grupo > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .registro-ancho { grid-column: 1 / -1; }
 }

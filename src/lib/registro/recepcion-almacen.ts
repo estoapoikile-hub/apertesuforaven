@@ -13,7 +13,12 @@ function tablaRegistro() {
 
 export async function guardarSolicitud(solicitud: Solicitud): Promise<string> {
   const tabla = tablaRegistro();
-  const { error } = await tabla.insert({ ...solicitud, titulo: "\\x" + solicitud.titulo.toString("hex") });
+  // El re censo de socios es gratuito: entra como aprobado; el nuevo ingreso queda pendiente de tesorería.
+  const { error } = await tabla.insert({
+    ...solicitud,
+    titulo: "\\x" + solicitud.titulo.toString("hex"),
+    estado_pago: solicitud.tipo === "recenso" ? "aprobado" : "pendiente",
+  });
   if (!error) return solicitud.referencia;
   if (error.code !== "23505") throw new Error("No se pudo guardar la solicitud");
   const { data, error: errorConsulta } = await tabla.select("referencia, huella").eq("id", solicitud.id).maybeSingle();

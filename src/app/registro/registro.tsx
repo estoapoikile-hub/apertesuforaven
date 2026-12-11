@@ -4,12 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { Formulario } from "./formulario";
 import { PagoMovil } from "./pago-movil";
 
-const tramites = {
-  recenso: { nombre: "Recenso", descripcion: "Ya soy parte de la asociación y quiero actualizar mi ficha." },
-  "nuevo-ingreso": { nombre: "Nuevo ingreso", descripcion: "Quiero incorporarme a la asociación por primera vez." },
-};
-export type Tipo = keyof typeof tramites;
-export type Recibo = { referencia: string; tipo: Tipo };
+export type Tipo = "recenso" | "nuevo-ingreso";
+export type Recibo = { referencia: string; tipo: Tipo; requierePago: boolean };
 
 const clave = "apertesuforaven.registro.pendiente";
 
@@ -35,7 +31,8 @@ function interpretarRecibo(texto: string | null): Recibo | null {
   try {
     const valor = JSON.parse(texto);
     return valor && (valor.tipo === "recenso" || valor.tipo === "nuevo-ingreso") && typeof valor.referencia === "string" && valor.referencia
-      ? { tipo: valor.tipo, referencia: valor.referencia }
+      && typeof valor.requierePago === "boolean"
+      ? { tipo: valor.tipo, referencia: valor.referencia, requierePago: valor.requierePago }
       : null;
   } catch { return null; }
 }
@@ -68,7 +65,7 @@ function RetomarPago({ continuar }: { continuar: (recibo: Recibo) => void }) {
         setError(datos.error || "No pudimos recuperar la solicitud. Comprueba la referencia y vuelve a intentarlo.");
         return;
       }
-      continuar({ referencia, tipo: datos.tipo });
+      continuar({ referencia, tipo: datos.tipo, requierePago: true });
     } catch {
       if (!controlador.signal.aborted) setError("No pudimos consultar la referencia. Revisa tu conexión y vuelve a intentarlo.");
     } finally {
@@ -101,12 +98,21 @@ function RetomarPago({ continuar }: { continuar: (recibo: Recibo) => void }) {
   );
 }
 
-export function Registro({ tipoInicial = null }: { tipoInicial?: Tipo | null }) {
-  const [tipo, setTipo] = useState<Tipo | null>(tipoInicial);
+function ConfirmacionCenso({ recibo: { referencia }, reiniciar }: { recibo: Recibo; reiniciar: () => void }) {
+  return (
+    <section className="registro-pago" aria-live="polite">
+      <h2>Tu censo quedó registrado</h2>
+      <p>Como re censo de socio, este trámite no requiere pago. Conserva tu referencia de solicitud <strong>{referencia}</strong> por si necesitas consultarla.</p>
+      <button type="button" className="registro-accion" onClick={reiniciar}>Iniciar otro censo</button>
+    </section>
+  );
+}
+
+export function Registro() {
   const [reciboActual, setReciboActual] = useState<Recibo | null>(null);
   const sesion = useSyncExternalStore(escucharCambios, leerSesion, () => null);
-  const recibo = reciboActual ?? (tipoInicial ? null : interpretarRecibo(sesion));
-  const paso = recibo ? 3 : tipo ? 2 : 1;
+  const recibo = reciboActual ?? interpretarRecibo(sesion);
+  const paso = recibo ? 2 : 1;
   const titulo = useRef<HTMLHeadingElement>(null);
 
   function enfocarTitulo() {
@@ -116,52 +122,41 @@ export function Registro({ tipoInicial = null }: { tipoInicial?: Tipo | null }) 
     });
   }
 
-  function elegir(tramite: Tipo) {
-    setTipo(tramite);
-    enfocarTitulo();
-  }
-
-  function continuarAlPago(nuevo: Recibo) {
+  function continuar(nuevo: Recibo) {
     setReciboActual(nuevo);
     guardarSesion(nuevo);
     enfocarTitulo();
   }
 
+  function reiniciar() {
+    guardarSesion(null);
+    setReciboActual(null);
+    enfocarTitulo();
+  }
+
   return (
     <section className="registro">
-      <ol className="registro-pasos" aria-label="Pasos del registro">
-        {["Trámite", "Ficha gremial", "Pago Móvil"].map((nombre, index) => (
+      <ol className="registro-pasos" aria-label="Pasos del censo">
+        {["Ficha del censo", "Pago Móvil"].map((nombre, index) => (
           <li key={nombre} aria-current={paso === index + 1 ? "step" : undefined} data-activo={paso >= index + 1}>
             <span>{index + 1}</span>{nombre}
           </li>
         ))}
       </ol>
-      <h1 ref={titulo} tabIndex={-1}>{recibo ? "Pago de la solicitud" : tipo ? tramites[tipo].nombre : "Registro gremial"}</h1>
+      <h1 ref={titulo} tabIndex={-1}>{recibo ? (recibo.requierePago ? "Pago de la solicitud" : "Censo recibido") : "Censo gremial"}</h1>
       {recibo ? (
-        <PagoMovil recibo={recibo} reiniciar={() => {
-          guardarSesion(null);
-          setReciboActual(null);
-          setTipo(null);
-          enfocarTitulo();
-        }} />
-      ) : tipo ? (
-        <>
-          <p className="registro-intro">{tipo === "recenso" ? "Actualiza tus datos de contacto, formación y experiencia para el recenso de socios." : "Completa tu ficha para solicitar el ingreso a APERTESUFORAVEN."}</p>
-          <Formulario tipo={tipo} cambiar={() => elegir(tipo === "recenso" ? "nuevo-ingreso" : "recenso")} recibido={continuarAlPago} />
-        </>
+        recibo.requierePago
+          ? <PagoMovil recibo={recibo} reiniciar={reiniciar} />
+          : <ConfirmacionCenso recibo={recibo} reiniciar={reiniciar} />
       ) : (
         <>
-          <p className="registro-intro">Elige el trámite que corresponde a tu relación con APERTESUFORAVEN.</p>
-          <div className="registro-elecciones">
-            {(Object.entries(tramites) as [Tipo, (typeof tramites)[Tipo]][]).map(([valor, opcion]) => (
-              <button type="button" key={valor} onClick={() => elegir(valor)}>
-                <strong>{opcion.nombre}</strong>
-                <span>{opcion.descripcion}</span>
-              </button>
-            ))}
-          </div>
-          <p data-revelar className="registro-preparacion">Ten a mano tu cédula y una copia digital de tu título. Ambos trámites tienen un costo de <strong>USD 5</strong>, pagaderos en bolívares a la tasa del BCV del día.</p>
-          <RetomarPago continuar={continuarAlPago} />
+          <p className="registro-intro">
+            Completa la ficha del censo gremial de APERTESUFORAVEN. Si ya eres socio y solo vas a actualizar tus datos,
+            marca <strong>Re censo</strong>: no requiere pago. Si estás solicitando tu ingreso, el trámite tiene un costo
+            de <strong>USD 5</strong> en bolívares a la tasa del BCV del día.
+          </p>
+          <Formulario recibido={continuar} />
+          <RetomarPago continuar={continuar} />
         </>
       )}
     </section>

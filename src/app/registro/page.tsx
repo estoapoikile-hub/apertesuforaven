@@ -3,8 +3,8 @@ import { Registro } from "./registro";
 import "./registro.css";
 
 export const metadata: Metadata = {
-  title: "Registro gremial | APERTESUFORAVEN",
-  description: "Actualiza tu ficha en el recenso o solicita tu ingreso a APERTESUFORAVEN.",
+  title: "Censo gremial | APERTESUFORAVEN",
+  description: "Completa la ficha del censo de APERTESUFORAVEN. El re censo de socios no requiere pago; el nuevo ingreso cuesta USD 5.",
 };
 
 export default function RegistroPage() {

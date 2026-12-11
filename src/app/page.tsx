@@ -93,7 +93,7 @@ export default function Home() {
               className="relative isolate overflow-hidden rounded-md border border-transparent bg-gold-500 font-semibold text-forest-950 transition-colors hover:bg-gold-200"
             >
               <span aria-hidden="true" className="portada-brillo-registro" />
-              Recenso y nuevo ingreso
+              Censo gremial
             </Link>
             <Link
               href="/directorio"
