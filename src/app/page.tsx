@@ -112,31 +112,40 @@ export default function Home() {
       </CabeceraPaisajes>
 
       {/* HISTORIA */}
-      <section data-portada="historia" className="mx-auto max-w-6xl px-4 py-24">
+      <section data-portada="historia" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 data-revelar className="max-w-xl text-4xl text-forest-950 sm:text-5xl">
               Una mirada histórica al gremio forestal de Venezuela
             </h2>
-            <p data-revelar className="font-prose prose-measure mt-8 text-lg text-foreground/85">
-              La Asociación de Peritos Forestales de Venezuela fue fundada en
-              1958 en la ciudad de Maracay, estado Aragua, con el propósito de
-              agrupar y agremiar a los peritos forestales egresados de la
-              Escuela de Capacitación Forestal, institución fundada en 1946 y
-              adscrita desde 1953 a la Universidad de Los Andes, en Mérida,
-              Venezuela. Su objetivo fundamental ha sido velar por el bienestar
-              laboral y superación profesional de sus miembros.
+            <p data-revelar className="font-prose prose-measure mt-8 text-lg text-foreground/85 sm:hidden">
+              El gremio nació en 1958 en Maracay como APERFORVEN, para agrupar
+              a los peritos forestales egresados de la Escuela de Capacitación
+              Forestal (1946, adscrita a la ULA desde 1953). En 1986 se
+              transformó para integrar a los técnicos superiores forestales y
+              ambientales: nacía APERTESUFORAVEN.
             </p>
-            <p data-revelar className="font-prose prose-measure mt-5 text-[17px] leading-relaxed text-foreground/75">
-              En 1986, la Asociación se transformó para integrar también a los
-              Técnicos Superiores Forestales y Ambientales, como consecuencia
-              de la evolución de la Escuela de Capacitación Forestal en Escuela
-              Técnica Superior Forestal de la Facultad de Ciencias Forestales y
-              Ambientales de la Universidad de Los Andes. Desde entonces pasó a
-              denominarse Asociación de Peritos, Técnicos Superiores Forestales
-              y Ambientales y Afines de Venezuela, conocida por sus siglas{" "}
-              <strong className="font-semibold text-forest-950">APERTESUFORAVEN</strong>.
-            </p>
+            <div className="hidden sm:block">
+              <p data-revelar className="font-prose prose-measure mt-8 text-lg text-foreground/85">
+                La Asociación de Peritos Forestales de Venezuela fue fundada en
+                1958 en la ciudad de Maracay, estado Aragua, con el propósito de
+                agrupar y agremiar a los peritos forestales egresados de la
+                Escuela de Capacitación Forestal, institución fundada en 1946 y
+                adscrita desde 1953 a la Universidad de Los Andes, en Mérida,
+                Venezuela. Su objetivo fundamental ha sido velar por el bienestar
+                laboral y superación profesional de sus miembros.
+              </p>
+              <p data-revelar className="font-prose prose-measure mt-5 text-[17px] leading-relaxed text-foreground/75">
+                En 1986, la Asociación se transformó para integrar también a los
+                Técnicos Superiores Forestales y Ambientales, como consecuencia
+                de la evolución de la Escuela de Capacitación Forestal en Escuela
+                Técnica Superior Forestal de la Facultad de Ciencias Forestales y
+                Ambientales de la Universidad de Los Andes. Desde entonces pasó a
+                denominarse Asociación de Peritos, Técnicos Superiores Forestales
+                y Ambientales y Afines de Venezuela, conocida por sus siglas{" "}
+                <strong className="font-semibold text-forest-950">APERTESUFORAVEN</strong>.
+              </p>
+            </div>
 
             <ol data-secuencia className="mt-14">
               {timeline.map((t) => (

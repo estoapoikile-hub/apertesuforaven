@@ -45,7 +45,7 @@ export default function PresidentesPage() {
           <p className="aparecer text-sm font-semibold text-gold-500">
             Una mirada histórica al gremio forestal de Venezuela
           </p>
-          <h1 className="aparecer mt-4 max-w-3xl text-5xl sm:text-7xl">
+          <h1 className="aparecer mt-4 max-w-3xl text-balance text-[clamp(1.75rem,9vw,4.5rem)]">
             Presidentes de APERTESUFORAVEN
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-forest-100/85">
