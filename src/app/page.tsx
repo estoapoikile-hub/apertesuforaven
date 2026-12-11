@@ -186,7 +186,7 @@ export default function Home() {
 
       {/* PRESIDENCIA ACTUAL */}
       <section data-portada="presidencia" className="border-y border-rule bg-forest-100/60">
-        <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 py-24 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-24 lg:grid-cols-12 lg:gap-16">
           <figure data-revelar className="mx-auto w-full max-w-md lg:col-span-5">
             <div className="group relative aspect-square overflow-hidden rounded-3xl bg-forest-950 shadow-[0_18px_40px_-20px_rgba(15,46,37,0.4)] ring-1 ring-forest-950/5">
               <Image
@@ -234,11 +234,11 @@ export default function Home() {
 
       {/* COMPROMISOS */}
       <section data-portada="compromisos" className="bg-forest-100/60">
-        <div className="mx-auto max-w-6xl px-4 py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-24">
           <h2 data-revelar className="max-w-2xl text-4xl text-forest-950 sm:text-5xl">
             Tres compromisos guían al gremio
           </h2>
-          <div data-secuencia="tercios" className="mt-14 grid gap-10 sm:grid-cols-3">
+          <div data-secuencia="tercios" className="mt-10 grid gap-10 sm:mt-14 sm:grid-cols-3">
             {compromisos.map((m) => (
               <article key={m.titulo}>
                 <div className="portada-ventana-foto relative aspect-[4/3] overflow-hidden rounded-lg">
