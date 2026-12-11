@@ -9,29 +9,24 @@ import { rolInfo } from "@/lib/auth/roles";
 
 const timeline = [
   {
-    year: "1948",
-    titulo: "Decreto fundacional",
-    texto: "Rómulo Gallegos firma el decreto que crea la Escuela de Ingeniería Forestal en Mérida.",
-  },
-  {
-    year: "1952",
-    titulo: "Facultad de Ciencias Forestales",
-    texto: "El 15 de septiembre se establece oficialmente la Facultad en la Universidad de Los Andes.",
+    year: "1946",
+    titulo: "Nace la Escuela de Capacitación Forestal",
+    texto: "La institución que formaría a los peritos forestales de Venezuela abre sus puertas.",
   },
   {
     year: "1953",
-    titulo: "Escuela de Capacitación Forestal",
-    texto: "Empieza la formación de peritos forestales en el campus de Chorros de Milla.",
+    titulo: "Adscripción a la Universidad de Los Andes",
+    texto: "La escuela pasa a formar parte de la ULA, en Mérida.",
   },
   {
-    year: "1997",
-    titulo: "Nace la ETSUFOR",
-    texto: "La Escuela Técnica Superior Forestal sustituye a la antigua escuela de capacitación.",
+    year: "1958",
+    titulo: "Nace la Asociación en Maracay",
+    texto: "Se funda la Asociación de Peritos Forestales de Venezuela (APERFORVEN), con Régulo Paulo Guevara como primer presidente co-fundador.",
   },
   {
-    year: "Hoy",
-    titulo: "APERTESUFORAVEN",
-    texto: "El gremio agrupa a los egresados en seccionales por todo el país.",
+    year: "1986",
+    titulo: "Nace APERTESUFORAVEN",
+    texto: "La escuela evoluciona a Escuela Técnica Superior Forestal de la ULA y la asociación se transforma para integrar a los Técnicos Superiores Forestales y Ambientales, adoptando su nombre actual.",
   },
 ];
 
@@ -121,15 +116,26 @@ export default function Home() {
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 data-revelar className="max-w-xl text-4xl text-forest-950 sm:text-5xl">
-              De la Escuela de Capacitación Forestal a la ETSUFOR
+              Una mirada histórica al gremio forestal de Venezuela
             </h2>
             <p data-revelar className="font-prose prose-measure mt-8 text-lg text-foreground/85">
-              El gremio nace en Mérida. En 1948 el presidente Rómulo Gallegos,
-              autor de <em>Doña Bárbara</em>, firmó el decreto que fundó la
-              Escuela de Ingeniería Forestal. De ella salió la Escuela de
-              Capacitación Forestal, que durante décadas formó a los peritos
-              forestales, hasta que en 1997 se transformó en la actual Escuela
-              Técnica Superior Forestal (ETSUFOR) de la Universidad de Los Andes.
+              La Asociación de Peritos Forestales de Venezuela fue fundada en
+              1958 en la ciudad de Maracay, estado Aragua, con el propósito de
+              agrupar y agremiar a los peritos forestales egresados de la
+              Escuela de Capacitación Forestal, institución fundada en 1946 y
+              adscrita desde 1953 a la Universidad de Los Andes, en Mérida,
+              Venezuela. Su objetivo fundamental ha sido velar por el bienestar
+              laboral y superación profesional de sus miembros.
+            </p>
+            <p data-revelar className="font-prose prose-measure mt-5 text-[17px] leading-relaxed text-foreground/75">
+              En 1986, la Asociación se transformó para integrar también a los
+              Técnicos Superiores Forestales y Ambientales, como consecuencia
+              de la evolución de la Escuela de Capacitación Forestal en Escuela
+              Técnica Superior Forestal de la Facultad de Ciencias Forestales y
+              Ambientales de la Universidad de Los Andes. Desde entonces pasó a
+              denominarse Asociación de Peritos, Técnicos Superiores Forestales
+              y Ambientales y Afines de Venezuela, conocida por sus siglas{" "}
+              <strong className="font-semibold text-forest-950">APERTESUFORAVEN</strong>.
             </p>
 
             <ol data-secuencia className="mt-14">
@@ -152,19 +158,35 @@ export default function Home() {
           </div>
 
           <figure data-revelar className="lg:col-span-5 lg:pt-3">
-            <div className="portada-ventana-foto relative aspect-[4/5] overflow-hidden rounded-lg">
+            <div className="group relative aspect-square overflow-hidden rounded-3xl bg-forest-950 shadow-[0_18px_40px_-20px_rgba(15,46,37,0.4)] ring-1 ring-forest-950/5">
               <Image
-                src="/forestal/sotobosque-y-arroyo.webp"
-                alt="Hojas del sotobosque con un arroyo al fondo"
+                src="/presidentes/ramirez-juan.webp"
+                alt="Retrato de Juan B. Ramírez, presidente actual de APERTESUFORAVEN"
                 fill
-                className="object-cover"
                 sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/25 to-transparent" />
+              <span className="absolute left-4 top-4 rounded-full bg-forest-100 px-3 py-1 text-[11px] font-semibold text-forest-800">
+                Presidencia actual
+              </span>
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="font-display text-2xl leading-tight text-white">
+                  Juan B. Ramírez
+                </p>
+                <p className="mt-1 text-sm text-forest-100/75">
+                  Presidente actual · Nacido en Queniquea, estado Táchira
+                </p>
+              </div>
             </div>
-            <figcaption className="mt-3 text-sm text-muted">
-              Los técnicos superiores forestales se forman en el campus de
-              Chorros de Milla, en Mérida, desde 1953.
-            </figcaption>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/presidentes"
+                className="inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
+              >
+                Conocer los otros presidentes <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </figure>
         </div>
       </section>
