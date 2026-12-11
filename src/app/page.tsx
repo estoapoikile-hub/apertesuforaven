@@ -158,6 +158,27 @@ export default function Home() {
           </div>
 
           <figure data-revelar className="lg:col-span-5 lg:pt-3">
+            <div className="portada-ventana-foto relative aspect-[4/5] overflow-hidden rounded-lg">
+              <Image
+                src="/forestal/sotobosque-y-arroyo.webp"
+                alt="Hojas del sotobosque con un arroyo al fondo"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-muted">
+              La escuela forestal forma técnicos en el campus de Chorros de
+              Milla, en Mérida, desde su adscripción a la ULA en 1953.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* PRESIDENCIA ACTUAL */}
+      <section data-portada="presidencia" className="border-y border-rule bg-forest-100/60">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 py-24 lg:grid-cols-12">
+          <figure data-revelar className="mx-auto w-full max-w-md lg:col-span-5">
             <div className="group relative aspect-square overflow-hidden rounded-3xl bg-forest-950 shadow-[0_18px_40px_-20px_rgba(15,46,37,0.4)] ring-1 ring-forest-950/5">
               <Image
                 src="/presidentes/ramirez-juan.webp"
@@ -175,19 +196,29 @@ export default function Home() {
                   Juan B. Ramírez
                 </p>
                 <p className="mt-1 text-sm text-forest-100/75">
-                  Presidente actual · Nacido en Queniquea, estado Táchira
+                  Nacido en Queniquea, estado Táchira
                 </p>
               </div>
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/presidentes"
-                className="inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
-              >
-                Conocer los otros presidentes <span aria-hidden="true">→</span>
-              </Link>
-            </div>
           </figure>
+          <div data-revelar className="lg:col-span-7">
+            <p className="text-sm font-semibold text-gold-600">La presidencia hoy</p>
+            <h2 className="mt-3 max-w-xl text-4xl text-forest-950 sm:text-5xl">
+              Al mando del gremio: Juan B. Ramírez
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              Nacido en Queniquea, estado Táchira, encabeza la decimotercera
+              presidencia de APERTESUFORAVEN y continúa la labor iniciada por
+              Régulo Paulo Guevara en 1958: velar por el bienestar laboral y la
+              superación profesional de cada miembro del gremio.
+            </p>
+            <Link
+              href="/presidentes"
+              className="mt-8 inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
+            >
+              Conocer los otros presidentes <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
