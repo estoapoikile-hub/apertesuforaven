@@ -3,14 +3,23 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { verificarCedula } from "./acciones";
-import type { Seccional, Socio } from "@/lib/types";
+import type { Seccional } from "@/lib/types";
 import Link from "next/link";
 import { AvatarAnillos } from "@/components/avatar-anillos";
 
 const campo =
   "rounded-full border border-rule bg-paper px-5 py-3 text-[15px] outline-none transition focus:border-forest-700 focus:ring-4 focus:ring-forest-100";
 
-type Resumen = Pick<Socio, "id" | "nombre" | "apellido" | "especialidad" | "seccional" | "activo" | "promocion">;
+type Resumen = {
+  id: string;
+  numeroSocio: string;
+  nombre: string;
+  apellido: string;
+  especialidad: string | null;
+  seccional: Seccional;
+  activo: boolean;
+  promocion: number | null;
+};
 export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccionales: Seccional[] }) {
   const params = useSearchParams();
   const inicial = params.get("seccional");
@@ -45,7 +54,7 @@ export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccional
       if (soloActivos && !s.activo) return false;
       if (seccional !== "todas" && s.seccional !== seccional) return false;
       if (!needle || esCedula) return true;
-      return [s.nombre, s.apellido, `${s.nombre} ${s.apellido}`, s.id, s.especialidad].some((v) =>
+      return [s.nombre, s.apellido, `${s.nombre} ${s.apellido}`, s.numeroSocio, s.especialidad ?? ""].some((v) =>
         v.toLowerCase().includes(needle),
       );
     });
@@ -102,7 +111,7 @@ export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccional
             <span key={resultados.length} className="conteo-directorio">
               {resultados.length} {resultados.length === 1 ? "socio" : "socios"}
               {seccional !== "todas" && ` en la seccional ${seccional}`}.
-            </span>{" "}Datos de prueba.
+            </span>{" "}Registro real de la asociación.
           </>}
         </p>
 
@@ -110,7 +119,7 @@ export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccional
           : falloVerificacion ? <p role="alert">No pudimos verificar la cédula. Vuelve a intentarlo.</p>
           : esCedula && verificacion?.consulta === numero && verificacion.id && resultados.length === 0 ? (
             <div className="rounded-lg border border-rule bg-paper px-6 py-12 text-center">
-              <p role="status" className="font-semibold text-forest-950">Hay un perfil de ejemplo con esta cédula.</p>
+              <p role="status" className="font-semibold text-forest-950">Hay un socio registrado con esta cédula.</p>
               <p className="mt-2 text-muted">Los filtros de seccional o de socios activos ocultan la coincidencia.</p>
               <button type="button" onClick={() => { setSoloActivos(false); setSeccional("todas"); }}
                 className="mt-4 rounded-md bg-forest-800 px-5 py-2.5 font-semibold text-white hover:bg-forest-950">
@@ -162,11 +171,11 @@ export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccional
                 </h2>
                 {/* Secundario: dónde y en qué trabaja */}
                 <p className="mt-1 text-[15px] text-forest-800">
-                  {s.seccional} · {s.especialidad}
+                  {s.seccional}{s.especialidad ? ` · ${s.especialidad}` : ""}
                 </p>
                 {/* Terciario: datos de identificación */}
                 <p className="mt-5 rounded-2xl bg-sand/70 px-4 py-2.5 text-sm tabular-nums text-muted">
-                  Promoción {s.promocion} · socio {s.id}
+                  Promoción {s.promocion ?? "—"} · socio {s.numeroSocio}
                 </p>
                 <p className="mt-4 text-sm font-semibold text-forest-800 group-hover:underline">
                   Ver perfil

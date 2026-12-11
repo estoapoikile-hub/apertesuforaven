@@ -12,19 +12,33 @@ export type Seccional =
   | "Monagas"
   | "Capital";
 
+/** Perfil profesional guardado en jsonb (viene del formulario de registro). */
+export type PerfilSocio = {
+  edad?: number;
+  ubicacion?: string;
+  graduacion?: number;
+  academico?: string;
+  profesional?: string;
+  cursos?: string;
+  habilidades?: string;
+  instituciones?: string;
+  ocupacion?: "ocupado" | "desocupado";
+  estatusLaboral?: string;
+  disponibilidad?: "si" | "no";
+  consultorias?: "si" | "no";
+};
+
 export type Socio = {
   id: string;
+  numeroSocio: string;
+  cedula: string;
   nombre: string;
   apellido: string;
   seccional: Seccional;
-  promocion: number;
-  especialidad: string;
+  correo: string;
+  telefono: string;
+  promocion: number | null;
+  especialidad: string | null;
+  perfil: PerfilSocio;
   activo: boolean;
-  academico: string;
-  profesional: string;
-  cursos: string[];
-  habilidades: string[];
-  instituciones: string[];
-  disponibilidad: boolean;
-  consultorias: boolean;
 };

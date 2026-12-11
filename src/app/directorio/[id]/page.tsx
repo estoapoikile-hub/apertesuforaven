@@ -1,33 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { AvatarAnillos } from "@/components/avatar-anillos";
 import { MiniMapa } from "@/components/curvas-de-nivel";
-import { sociosMock } from "@/lib/mock-socios";
+import { listarSocios, obtenerSocio } from "@/lib/datos/socios";
 import { PerfilProfesional } from "@/components/perfil-profesional";
 
-export function generateStaticParams() {
-  return sociosMock.map((s) => ({ id: s.id }));
+export const metadata: Metadata = { title: "Perfil de socio | APERTESUFORAVEN" };
+
+type Propiedades = { params: Promise<{ id: string }> };
+
+export default function PerfilSocioPage({ params }: Propiedades) {
+  return (
+    <Suspense fallback={<div className="mx-auto h-[600px] max-w-4xl px-4 pt-8" />}>
+      <Perfil params={params} />
+    </Suspense>
+  );
 }
 
-function buscar(id: string) {
-  return sociosMock.find((s) => s.id === id);
-}
-
-export async function generateMetadata({ params }: PageProps<"/directorio/[id]">): Promise<Metadata> {
+async function Perfil({ params }: Propiedades) {
+  await connection();
   const { id } = await params;
-  const s = buscar(id);
-  return { title: s ? `${s.nombre} ${s.apellido} | APERTESUFORAVEN` : "Socio no encontrado | APERTESUFORAVEN" };
-}
+  const s = await obtenerSocio(id).catch(() => null);
+  if (!s || !s.activo) notFound();
 
-export default async function PerfilSocioPage({ params }: PageProps<"/directorio/[id]">) {
-  const { id } = await params;
-  const s = buscar(id);
-  if (!s) notFound();
-
-  const companeros = sociosMock
-    .filter((o) => o.seccional === s.seccional && o.id !== s.id && o.activo)
+  const companeros = (await listarSocios({ seccional: s.seccional }).catch(() => []))
+    .filter((o) => o.id !== s.id)
     .slice(0, 3);
+  const perfil = s.perfil ?? {};
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-8 pt-8">
@@ -54,40 +56,31 @@ export default async function PerfilSocioPage({ params }: PageProps<"/directorio
             <span className="rounded-full bg-paper p-1.5">
               <AvatarAnillos iniciales={`${s.nombre[0]}${s.apellido[0]}`} activo={s.activo} grande />
             </span>
-            <span
-              className={`mb-2 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-semibold ${
-                s.activo ? "bg-forest-100 text-forest-800" : "bg-sand text-muted"
-              }`}
-            >
-              {s.activo ? (
-                <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden>
-                  <circle cx="8" cy="8" r="8" fill="currentColor" />
-                  <path d="M4.5 8.2l2.2 2.2 4.8-4.9" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              ) : (
-                <span className="h-2 w-2 rounded-full bg-muted/60" />
-              )}
-              {s.activo ? "Socio activo" : "Socio inactivo"}
+            <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-forest-100 px-4 py-1.5 font-semibold text-forest-800">
+              <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden>
+                <circle cx="8" cy="8" r="8" fill="currentColor" />
+                <path d="M4.5 8.2l2.2 2.2 4.8-4.9" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Socio activo
             </span>
           </div>
 
           {/* Primario */}
-          <p className="mt-5 text-sm text-muted">Perfil de ejemplo con datos ficticios</p>
-          <h1 className="mt-1 text-5xl text-forest-950 sm:text-6xl">
+          <h1 className="mt-5 text-5xl text-forest-950 sm:text-6xl">
             {s.nombre} {s.apellido}
           </h1>
           {/* Secundario */}
           <p className="mt-2 text-lg text-forest-800">
-            {s.especialidad}
+            {s.especialidad ?? `Socio ${s.numero_socio}`}
           </p>
 
           {/* Terciario */}
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Seccional", s.seccional],
-              ["Promoción", s.promocion.toString()],
-              ["Disponibilidad inmediata", s.disponibilidad ? "Sí" : "No"],
-              ["Ofrece asesorías", s.consultorias ? "Sí" : "No"],
+              ["N.º de socio", s.numero_socio],
+              ["Promoción", s.promocion?.toString() ?? perfil.graduacion?.toString() ?? "—"],
+              ["Disponibilidad inmediata", perfil.disponibilidad ? (perfil.disponibilidad === "si" ? "Sí" : "No") : "—"],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-sand/70 px-4 py-3">
                 <dt className="text-sm text-muted">{k}</dt>
@@ -96,7 +89,7 @@ export default async function PerfilSocioPage({ params }: PageProps<"/directorio
             ))}
           </dl>
 
-          <PerfilProfesional socio={s} />
+          <PerfilProfesional perfil={perfil} />
 
           {/* Datos privados */}
           <div data-revelar className="mt-6 flex flex-col gap-4 rounded-2xl bg-forest-950 px-6 py-5 text-white sm:flex-row sm:items-center sm:justify-between">
@@ -140,7 +133,7 @@ export default async function PerfilSocioPage({ params }: PageProps<"/directorio
                     <span className="block truncate font-display text-lg text-forest-950">
                       {o.nombre} {o.apellido}
                     </span>
-                    <span className="block truncate text-sm text-muted">{o.especialidad}</span>
+                    <span className="block truncate text-sm text-muted">{o.especialidad ?? `Socio ${o.numero_socio}`}</span>
                   </span>
                 </Link>
               </li>

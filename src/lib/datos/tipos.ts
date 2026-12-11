@@ -1,20 +1,6 @@
-import type { Rol, Seccional } from "@/lib/types";
+import type { PerfilSocio, Rol, Seccional } from "@/lib/types";
 
-/** Perfil profesional guardado en jsonb (viene del formulario de registro). */
-export type PerfilSocio = {
-  edad?: number;
-  ubicacion?: string;
-  graduacion?: number;
-  academico?: string;
-  profesional?: string;
-  cursos?: string;
-  habilidades?: string;
-  instituciones?: string;
-  ocupacion?: "ocupado" | "desocupado";
-  estatusLaboral?: string;
-  disponibilidad?: "si" | "no";
-  consultorias?: "si" | "no";
-};
+export type { PerfilSocio };
 
 export type FilaSocio = {
   id: string;

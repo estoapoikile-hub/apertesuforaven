@@ -1,15 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { MiniMapa } from "@/components/curvas-de-nivel";
-import { sociosMock } from "@/lib/mock-socios";
-import { resumenSeccionales } from "@/lib/mock-panel";
+import { listarSocios } from "@/lib/datos/socios";
+import { matrizCuotas } from "@/lib/datos/cuotas";
+import { presidenteDeSeccional } from "@/lib/datos/usuarios";
+import { SECCIONALES, anioActual } from "@/lib/datos/tipos";
 
 export const metadata: Metadata = { title: "Seccionales | APERTESUFORAVEN" };
 
 export default function SeccionalesPage() {
-  const resumen = resumenSeccionales();
-  const totalSocios = sociosMock.length;
-  const totalActivos = sociosMock.filter((s) => s.activo).length;
+  return (
+    <Suspense fallback={<div className="mx-auto h-96 max-w-6xl px-4" />}>
+      <SeccionalesDatos />
+    </Suspense>
+  );
+}
+
+async function SeccionalesDatos() {
+  await connection();
+  const anio = anioActual();
+  const [socios, matriz, presidentes] = await Promise.all([
+    listarSocios().catch(() => []),
+    matrizCuotas({ anio }).catch(() => []),
+    Promise.all(SECCIONALES.map((s) => presidenteDeSeccional(s).catch(() => null))),
+  ]);
+  const resumen = SECCIONALES.map((nombre, i) => {
+    const propios = socios.filter((s) => s.seccional === nombre);
+    const conCuotas = matriz.filter((m) => m.socio.seccional === nombre);
+    return {
+      nombre,
+      total: propios.length,
+      activos: propios.filter((s) => s.activo).length,
+      solventes: conCuotas.filter((m) => m.solvente).length,
+      presidente: presidentes[i]?.nombre ?? null,
+    };
+  });
+  const totalSocios = socios.length;
+  const totalActivos = socios.filter((s) => s.activo).length;
 
   return (
     <div>
@@ -72,7 +101,7 @@ export default function SeccionalesPage() {
                         {s.total}
                       </span>
                       <span className="text-forest-950">socios</span>
-                      <span className="text-sm text-muted">· {s.activos} activos</span>
+                      <span className="text-sm text-muted">· {s.solventes} solventes {anio}</span>
                     </p>
 
                     <div
@@ -85,7 +114,9 @@ export default function SeccionalesPage() {
 
                     <div className="mt-5 flex items-center justify-between gap-3">
                       <p className="text-sm text-muted">
-                        Preside <span className="font-semibold text-forest-950">{s.presidente}</span>
+                        {s.presidente
+                          ? <>Preside <span className="font-semibold text-forest-950">{s.presidente}</span></>
+                          : "Sin presidente asignado aún"}
                       </p>
                       <span className="rounded-full bg-forest-100 px-3.5 py-1.5 text-sm font-semibold text-forest-800 transition group-hover:bg-forest-800 group-hover:text-white">
                         Ver socios
