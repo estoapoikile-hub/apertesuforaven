@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Marca } from "@/components/marca";
 import { EntradasScroll } from "@/components/entradas-scroll";
 import { ChatAyuda } from "@/components/chat-ayuda";
@@ -50,7 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <main className="flex-1">{children}</main>
 
-        <ChatAyuda />
+        <Suspense fallback={null}>
+          <ChatAyuda />
+        </Suspense>
 
         <footer className="mt-24 bg-forest-950 text-forest-100">
           <div className="mx-auto max-w-6xl px-4 py-14">

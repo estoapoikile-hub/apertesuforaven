@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Mensaje = { role: "user" | "assistant"; content: string };
@@ -11,23 +12,19 @@ const SALUDO: Mensaje = {
 };
 
 export function ChatAyuda() {
-  const [montado, setMontado] = useState(false);
-  const [oculto, setOculto] = useState(true);
+  const ruta = usePathname();
+  if (!ruta || ruta === "/login" || ruta === "/panel" || ruta.startsWith("/panel/")) return null;
+
+  return <Conversacion />;
+}
+
+function Conversacion() {
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([SALUDO]);
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
-
-  // Oculto en el panel privado y el login; se decide al montar (sin usePathname para no exigir Suspense).
-  useEffect(() => {
-    const ruta = window.location.pathname;
-    setOculto(ruta.startsWith("/panel") || ruta === "/login");
-    setMontado(true);
-  }, []);
-
-  if (!montado || oculto) return null;
 
   useEffect(() => {
     if (abierto) {
