@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import type { Rol } from "@/lib/types";
 import { findDemoUserById, rolInfo, type DemoUser } from "./demo-users";
 
@@ -57,6 +58,7 @@ export async function deleteSession() {
 }
 
 export async function getCurrentUser(): Promise<DemoUser | null> {
+  await connection();
   const payload = decode((await cookies()).get(SESSION_COOKIE)?.value);
   if (!payload) return null;
   return findDemoUserById(payload.uid) ?? null;

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { expedienteAutorizado } from "@/lib/mock-expedientes";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
 import { sociosMock } from "@/lib/mock-socios";
@@ -86,14 +88,14 @@ async function SocioPanel() {
 
                 <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
                   {[
-                    ["Cédula", socio?.cedula ?? "—"],
+                    ["Cédula", socio ? expedienteAutorizado(user, socio.id)?.cedula : "—"],
                     ["N.º de socio", socio?.id ?? "—"],
                     ["Seccional", user.seccional ?? "—"],
                     ["Promoción", socio?.promocion.toString() ?? "—"],
                   ].map(([k, v]) => (
                     <div key={k}>
                       <dt className="text-xs text-forest-100/55">{k}</dt>
-                      <dd className="mt-0.5 font-medium tabular-nums">{v}</dd>
+                      <dd className="mt-0.5 font-semibold tabular-nums">{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -104,6 +106,7 @@ async function SocioPanel() {
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs">
+            {socio && <Link href={`/panel/expedientes/${socio.id}`} className="font-semibold text-forest-800 underline">Mi ficha profesional de ejemplo</Link>}
             <button type="button" className="font-semibold text-forest-700 hover:text-forest-900">
               Descargar PDF
             </button>
@@ -151,7 +154,7 @@ async function SocioPanel() {
           <ul className="divide-y divide-rule">
             {oportunidades.map((o) => (
               <li key={o.titulo} className="group px-6 py-4 transition hover:bg-forest-100/25">
-                <p className="font-medium text-forest-900">{o.titulo}</p>
+                <p className="font-semibold text-forest-900">{o.titulo}</p>
                 <p className="mt-0.5 text-xs text-muted">
                   {o.empresa} · {o.lugar} · {o.tipo}
                 </p>
@@ -166,7 +169,7 @@ async function SocioPanel() {
               <li key={e.titulo} className="flex items-center gap-5 px-6 py-4">
                 <span className="w-14 shrink-0 font-display text-lg text-forest-800">{e.fecha}</span>
                 <div>
-                  <p className="font-medium text-forest-900">{e.titulo}</p>
+                  <p className="font-semibold text-forest-900">{e.titulo}</p>
                   <p className="text-xs text-muted">{e.lugar}</p>
                 </div>
               </li>

@@ -1,5 +1,21 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Registro gremial
+
+La ruta `/registro` recibe recensos y solicitudes de nuevo ingreso. Cada envío devuelve una referencia `APF-` que permite retomar el pago. La asociación puede buscar esa referencia en la tabla privada `public.solicitudes_registro` de Supabase. Allí se guardan el perfil, la copia del título y el estado del pago. Tesorería puede registrar `aprobado` o `rechazado` en `estado_pago` tras revisar el comprobante recibido por WhatsApp.
+
+Al retomar la solicitud, la persona ve el resultado de esa revisión. Los datos para transferir se muestran únicamente mientras el pago está pendiente.
+
+| Configuración del servidor | Uso |
+| --- | --- |
+| `SUPABASE_URL` y `SUPABASE_SECRET_KEY` | Acceso a la base dedicada. La integración de Vercel suministra estas variables. El esquema está en `supabase/migrations/`. |
+| `PAGO_MOVIL_BANCO` | Código y nombre del banco receptor. |
+| `PAGO_MOVIL_IDENTIFICACION` | Cédula o RIF del titular con su prefijo. |
+| `PAGO_MOVIL_TELEFONO` | Teléfono venezolano afiliado a Pago Móvil. |
+| `PAGO_WHATSAPP` | Número de revisión con código de país. Puede ser distinto al de Pago Móvil. |
+
+El importe de USD 5 se convierte a bolívares según la fecha de Caracas. La consulta usa la fecha valor del BCV difundida por [BCV Today](https://bcv.today/api/). Si falta la cuenta receptora o no se puede verificar la cotización del día, la solicitud queda guardada con su referencia y el pago pendiente.
+
 ## Getting Started
 
 First, run the development server:
@@ -18,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site serves the variable Montserrat font locally through `next/font/local`.
 
 ## Learn More
 

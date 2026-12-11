@@ -29,7 +29,7 @@ export default function LoginPage() {
           <div className="flex h-full flex-col justify-between gap-12 p-8 text-white sm:p-10">
             <Marca claro />
             <div>
-              <p className="font-display text-4xl leading-[1.02]" style={{ fontStretch: "72%" }}>
+              <p className="font-display text-4xl leading-[1.02]">
                 Un mismo acceso para todo el gremio
               </p>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-forest-100/80">

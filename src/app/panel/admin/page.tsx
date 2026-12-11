@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
 import { sociosMock } from "@/lib/mock-socios";
@@ -37,13 +38,31 @@ async function AdminPanel() {
         ]}
       />
 
+      <div className="mt-6">
+        <Link href={`/panel/expedientes/${user.id}`} className="font-semibold text-forest-800 underline">Mi ficha profesional de ejemplo</Link>
+      </div>
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        <div className="space-y-8 lg:col-span-2">
+        <div className="min-w-0 space-y-8 lg:col-span-2">
           <Bloque
             titulo="Solicitudes de ingreso"
             accion={<span className="text-xs text-muted">Llegan desde las seccionales</span>}
           >
             <SolicitudesIngreso solicitudes={solicitudesIngreso} />
+          </Bloque>
+
+          <Bloque titulo="Expedientes de socios">
+            <div className="divide-y divide-rule">
+              {seccionales.map(s => <details key={s.nombre} className="px-6 py-3">
+                <summary className="cursor-pointer font-semibold text-forest-800">{s.nombre} · {s.total} socios</summary>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {sociosMock.filter(m => m.seccional === s.nombre).map(m => <li key={m.id}>
+                    <Link href={`/panel/expedientes/${m.id}`} className="text-sm text-forest-800 underline">
+                      {m.nombre} {m.apellido} · {m.id}
+                    </Link>
+                  </li>)}
+                </ul>
+              </details>)}
+            </div>
           </Bloque>
 
           <Bloque
@@ -67,7 +86,7 @@ async function AdminPanel() {
                 <tbody className="divide-y divide-rule">
                   {seccionales.map((s) => (
                     <tr key={s.nombre} className="transition hover:bg-forest-100/25">
-                      <td className="px-6 py-3 font-medium text-forest-900">{s.nombre}</td>
+                      <td className="px-6 py-3 font-semibold text-forest-900">{s.nombre}</td>
                       <td className="px-3 py-3 text-forest-900/75">{s.presidente}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-forest-900/80">{s.total}</td>
                       <td className="px-6 py-3">
@@ -101,7 +120,7 @@ async function AdminPanel() {
               {comunicados.map((c) => (
                 <li key={c.titulo} className="px-6 py-4">
                   <p className="text-xs text-muted">{c.fecha} · {c.alcance}</p>
-                  <p className="mt-1 font-medium leading-snug text-forest-900">{c.titulo}</p>
+                  <p className="mt-1 font-semibold leading-snug text-forest-900">{c.titulo}</p>
                 </li>
               ))}
             </ul>

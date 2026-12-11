@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { expedienteAutorizado } from "@/lib/mock-expedientes";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
 import { sociosMock } from "@/lib/mock-socios";
-import { actasSeccional, convocatoriasSeccional, esSolvente } from "@/lib/mock-panel";
+import { actasSeccional, convocatoriasSeccional, esSolvente, solicitudesIngreso } from "@/lib/mock-panel";
 import { Bloque, Kpis, PanelShell, PanelSkeleton, PermisosRol } from "../_components/shell";
 import { SociosSeccional } from "../_components/interactivos";
 
@@ -36,8 +38,11 @@ async function SeccionalPanel() {
         ]}
       />
 
+      <div className="mt-6">
+        <Link href={`/panel/expedientes/${user.id}`} className="font-semibold text-forest-800 underline">Mi ficha profesional de ejemplo</Link>
+      </div>
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        <div className="space-y-8 lg:col-span-2">
+        <div className="min-w-0 space-y-8 lg:col-span-2">
           <Bloque
             titulo="Socios de la seccional"
             accion={
@@ -50,12 +55,20 @@ async function SeccionalPanel() {
               socios={socios.map((s) => ({
                 id: s.id,
                 nombre: `${s.nombre} ${s.apellido}`,
-                cedula: s.cedula,
+                cedula: expedienteAutorizado(user, s.id)?.cedula ?? "—",
                 promocion: s.promocion,
                 especialidad: s.especialidad,
                 solvente: esSolvente(s),
               }))}
             />
+          </Bloque>
+
+          <Bloque titulo="Solicitudes de ingreso de la seccional">
+            <ul className="divide-y divide-rule px-6">
+              {solicitudesIngreso.filter(s => s.seccional === user.seccional).map(s =>
+                <li key={s.id} className="py-3"><Link href={`/panel/expedientes/${s.id}`} className="font-semibold text-forest-800 underline">{s.nombre}</Link></li>
+              )}
+            </ul>
           </Bloque>
 
           <Bloque
@@ -71,7 +84,7 @@ async function SeccionalPanel() {
                 <li key={c.titulo} className="flex items-center gap-5 px-6 py-4">
                   <span className="w-16 shrink-0 whitespace-nowrap font-display text-lg leading-tight text-forest-800">{c.fecha}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-forest-900">{c.titulo}</p>
+                    <p className="font-semibold text-forest-900">{c.titulo}</p>
                     <p className="text-xs text-muted">{c.lugar}</p>
                   </div>
                   <span className="hidden rounded-full bg-sand px-2.5 py-0.5 text-xs text-forest-900/80 sm:inline">
@@ -98,7 +111,7 @@ async function SeccionalPanel() {
               {actasSeccional.map((a) => (
                 <li key={a.titulo} className="flex items-center justify-between gap-3 px-6 py-3.5">
                   <div>
-                    <p className="text-sm font-medium text-forest-900">{a.titulo}</p>
+                    <p className="text-sm font-semibold text-forest-900">{a.titulo}</p>
                     <p className="text-xs text-muted">{a.fecha}</p>
                   </div>
                   <span className="text-xs font-semibold text-forest-700">PDF</span>

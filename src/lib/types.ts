@@ -14,11 +14,17 @@ export type Seccional =
 
 export type Socio = {
   id: string;
-  cedula: string;
   nombre: string;
   apellido: string;
   seccional: Seccional;
   promocion: number;
   especialidad: string;
   activo: boolean;
+  academico: string;
+  profesional: string;
+  cursos: string[];
+  habilidades: string[];
+  instituciones: string[];
+  disponibilidad: boolean;
+  consultorias: boolean;
 };

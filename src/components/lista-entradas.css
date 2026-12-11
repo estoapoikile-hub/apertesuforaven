@@ -1,0 +1,61 @@
+.lista-lecturas {
+  display: grid;
+  gap: clamp(1.25rem, 2.7vw, 2.25rem);
+  margin-block-start: clamp(1.25rem, 3vw, 2.25rem);
+}
+.lista-lecturas > li { min-width: 0; }
+.lectura-enlace {
+  display: grid;
+  grid-template-columns: minmax(4.25rem, 24%) minmax(0, 1fr);
+  gap: clamp(.9rem, 2vw, 1.5rem);
+  align-items: start;
+  border-radius: .2rem;
+}
+.lectura-foto {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .2rem;
+  background: var(--sand);
+}
+.lectura-tema { color: var(--forest-700); font-size: .8125rem; font-weight: 600; }
+.lectura-titulo {
+  margin-top: .35rem;
+  color: var(--forest-950);
+  font-size: clamp(1.125rem, 2.1vw, 1.65rem);
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.lectura-enlace:is(:hover, :focus-visible) .lectura-titulo {
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .15em;
+}
+.lectura-resumen { margin-top: .7rem; color: var(--muted); line-height: 1.6; }
+.lista-lecturas > li:first-child .lectura-enlace { grid-template-columns: minmax(0, 1fr); }
+.lista-lecturas > li:first-child .lectura-foto { aspect-ratio: 2 / 1; }
+.lista-lecturas > li:first-child .lectura-titulo {
+  max-width: 27ch;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+}
+.lista-lecturas > li + li { border-top: .0625rem solid var(--rule); padding-top: 1.25rem; }
+@media (max-width: 63.999rem) {
+  #blog-forestal .lista-lecturas > li:not(:first-child) .lectura-resumen { display: none; }
+}
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .lista-lecturas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lista-lecturas > li:first-child { grid-column: 1 / -1; }
+  .lista-lecturas > li:first-child .lectura-enlace {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .lista-lecturas > li:first-child .lectura-foto { aspect-ratio: 3 / 2; }
+}
+@media (min-width: 64rem) {
+  .lista-lecturas { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .lista-lecturas > li:first-child { grid-row: span 2; }
+  .lista-lecturas > li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .lectura-enlace { grid-template-columns: minmax(0, 29%) minmax(0, 1fr); }
+  .lectura-foto { aspect-ratio: 4 / 5; }
+  .lectura-resumen { max-width: 60ch; }
+}

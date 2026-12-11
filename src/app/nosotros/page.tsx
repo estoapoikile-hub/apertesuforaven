@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const foto =
-  "https://images.unsplash.com/photo-1518972559570-7cc1309f3229?auto=format&fit=crop&w=1600&q=80";
-
 const principios = [
   {
     n: "I",
@@ -30,19 +27,19 @@ export default function NosotrosPage() {
     <div>
       {/* Hero editorial */}
       <section className="relative overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0">
+        <div className="marco-paisaje absolute inset-0">
           <Image
-            src={foto}
-            alt="Árboles frondosos"
+            src="/forestal/colinas-boscosas.webp"
+            alt=""
             fill
             className="object-cover opacity-50"
             sizes="100vw"
-            priority
+            preload
           />
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/80 to-forest-950" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 py-24 sm:py-28">
-          <h1 className="max-w-3xl text-5xl sm:text-7xl" style={{ fontStretch: "72%" }}>
+          <h1 className="aparecer max-w-3xl text-5xl sm:text-7xl">
             Un gremio técnico con raíces universitarias
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-forest-100/85">
@@ -57,13 +54,13 @@ export default function NosotrosPage() {
       <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="grid gap-16 lg:grid-cols-12 lg:items-start">
           <aside className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="rule-top pt-6">
+            <div data-revelar className="rule-top pt-6">
               <p className="mt-3 font-display text-xl text-forest-900">
                 Asociación de Peritos y Técnicos Superiores Forestales de
                 Venezuela
               </p>
             </div>
-            <dl className="mt-8 space-y-5 text-sm">
+            <dl data-secuencia className="mt-8 space-y-5 text-sm">
               <div>
                 <dt className="text-xs text-muted">
                   Fundación
@@ -99,11 +96,11 @@ export default function NosotrosPage() {
           </aside>
 
           <div className="lg:col-span-8">
-            <h2 className="text-4xl text-forest-950 sm:text-5xl">
+            <h2 data-revelar className="text-4xl text-forest-950 sm:text-5xl">
               La voz técnica del bosque venezolano
             </h2>
 
-            <div className="font-prose prose-measure mt-8 space-y-6 text-foreground/85">
+            <div data-secuencia className="font-prose prose-measure mt-8 space-y-6 text-foreground/85">
               <p className="text-xl">
                 APERTESUFORAVEN es la Asociación de Peritos y Técnicos
                 Superiores Forestales de Venezuela: la organización gremial
@@ -126,10 +123,10 @@ export default function NosotrosPage() {
 
             {/* Principios */}
             <div className="mt-16">
-              <h3 className="font-display text-2xl text-forest-950">
+              <h3 data-revelar className="font-display text-2xl text-forest-950">
                 Tres pilares que orientan al gremio
               </h3>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-3">
+              <div data-secuencia="tercios" className="mt-8 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-3">
                 {principios.map((p) => (
                   <div key={p.n} className="bg-paper p-6">
                     <span aria-hidden className="block h-1 w-8 rounded-full bg-gold-500" />
@@ -145,7 +142,7 @@ export default function NosotrosPage() {
             </div>
 
             {/* CTA */}
-            <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-rule pt-8">
+            <div data-revelar className="mt-16 flex flex-wrap items-center gap-4 border-t border-rule pt-8">
               <Link
                 href="/directorio"
                 className="inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"

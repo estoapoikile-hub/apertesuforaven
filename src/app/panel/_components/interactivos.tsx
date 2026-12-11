@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type Solicitud = {
@@ -21,14 +22,15 @@ export function SolicitudesIngreso({ solicitudes }: { solicitudes: Solicitud[] }
         return (
           <li key={s.id} className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-medium text-forest-900">{s.nombre}</p>
+              <Link href={`/panel/expedientes/${s.id}`} className="font-semibold text-forest-800 underline underline-offset-2">{s.nombre}</Link>
               <p className="mt-0.5 text-xs text-muted">
                 {s.cedula} · Seccional {s.seccional} · Promoción {s.promocion} · {s.fecha}
               </p>
             </div>
             {e ? (
               <span
-                className={`text-xs font-semibold ${
+                role="status"
+                className={`aparecer text-xs font-semibold ${
                   e === "aprobada" ? "text-forest-700" : "text-red-700"
                 }`}
               >
@@ -39,14 +41,14 @@ export function SolicitudesIngreso({ solicitudes }: { solicitudes: Solicitud[] }
                 <button
                   type="button"
                   onClick={() => setEstado((p) => ({ ...p, [s.id]: "aprobada" }))}
-                  className="bg-forest-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-forest-900"
+                  className="accion-tactil bg-forest-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-forest-900"
                 >
                   Aprobar
                 </button>
                 <button
                   type="button"
                   onClick={() => setEstado((p) => ({ ...p, [s.id]: "rechazada" }))}
-                  className="border border-rule px-3.5 py-2 text-xs font-semibold text-forest-900 transition hover:border-red-300 hover:text-red-800"
+                  className="accion-tactil border border-rule px-3.5 py-2 text-xs font-semibold text-forest-900 transition hover:border-red-300 hover:text-red-800"
                 >
                   Rechazar
                 </button>
@@ -89,14 +91,16 @@ export function SociosSeccional({ socios }: { socios: FilaSocio[] }) {
             return (
               <tr key={s.id} className="transition hover:bg-forest-100/25">
                 <td className="px-6 py-3.5">
-                  <p className="font-medium text-forest-900">{s.nombre}</p>
+                  <Link href={`/panel/expedientes/${s.id}`} className="font-semibold text-forest-800 underline underline-offset-2">{s.nombre}</Link>
                   <p className="text-xs text-muted">{s.cedula} · {s.id}</p>
                 </td>
                 <td className="px-3 py-3.5 text-forest-900/80">{s.promocion}</td>
                 <td className="px-3 py-3.5 text-forest-900/80">{s.especialidad}</td>
                 <td className="px-3 py-3.5">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className={`inline-flex items-center gap-1.5 rounded-full motion-safe:transition-colors motion-safe:duration-200 px-2.5 py-0.5 text-xs font-semibold ${
                       ok ? "bg-forest-100 text-forest-800" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
                     }`}
                   >
@@ -109,7 +113,7 @@ export function SociosSeccional({ socios }: { socios: FilaSocio[] }) {
                     <button
                       type="button"
                       onClick={() => setPagados((p) => new Set(p).add(s.id))}
-                      className="whitespace-nowrap text-xs font-semibold text-forest-700 hover:text-forest-900"
+                      className="accion-tactil whitespace-nowrap text-xs font-semibold text-forest-700 hover:text-forest-900"
                     >
                       Registrar pago
                     </button>

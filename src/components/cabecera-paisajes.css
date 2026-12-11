@@ -1,0 +1,46 @@
+.paisajes-cabecera {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest-950);
+  color: white;
+}
+
+.paisajes-fotografias {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.paisajes-fotografias::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(to top, rgb(4 18 15 / 74%), transparent 42%),
+    linear-gradient(95deg, rgb(5 26 22 / 87%) 0%, rgb(5 26 22 / 71%) 51%, rgb(3 17 15 / 43%) 100%);
+}
+
+.paisajes-foto {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.paisajes-foto[data-visible="true"] {
+  opacity: 1;
+}
+
+@media (min-width: 48rem) {
+  .paisajes-fotografias::after {
+    background:
+      linear-gradient(to top, rgb(4 18 15 / 65%) 0%, transparent 38%),
+      linear-gradient(90deg, rgb(5 26 22 / 92%) 3%, rgb(5 26 22 / 79%) 30%, rgb(5 26 22 / 62%) 54%, rgb(3 17 15 / 14%) 85%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paisajes-foto {
+    transition: none;
+  }
+}

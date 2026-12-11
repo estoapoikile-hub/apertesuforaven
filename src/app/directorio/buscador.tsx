@@ -1,35 +1,55 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { sociosMock, seccionalesDisponibles } from "@/lib/mock-socios";
-import type { Seccional } from "@/lib/types";
+import { verificarCedula } from "./acciones";
+import type { Seccional, Socio } from "@/lib/types";
 import Link from "next/link";
 import { AvatarAnillos } from "@/components/avatar-anillos";
 
 const campo =
   "rounded-full border border-rule bg-paper px-5 py-3 text-[15px] outline-none transition focus:border-forest-700 focus:ring-4 focus:ring-forest-100";
 
-export function Buscador() {
+type Resumen = Pick<Socio, "id" | "nombre" | "apellido" | "especialidad" | "seccional" | "activo" | "promocion">;
+export function Buscador({ socios, seccionales }: { socios: Resumen[]; seccionales: Seccional[] }) {
   const params = useSearchParams();
   const inicial = params.get("seccional");
   const [q, setQ] = useState("");
   const [seccional, setSeccional] = useState<"todas" | Seccional>(
-    seccionalesDisponibles.includes(inicial as Seccional) ? (inicial as Seccional) : "todas",
+    seccionales.includes(inicial as Seccional) ? (inicial as Seccional) : "todas",
   );
   const [soloActivos, setSoloActivos] = useState(true);
 
+  const [verificacion, setVerificacion] = useState<{ consulta: string; id: string | null; fallo?: boolean } | null>(null);
+  const numero = q.trim();
+  const esCedula = /^[VE]?[\d. -]+$/i.test(numero) && /\d/.test(numero) && numero.length <= 18;
+  useEffect(() => {
+    if (!esCedula || numero.replace(/\D/g, "").length < 7) return;
+    let vigente = true;
+    const timer = window.setTimeout(async () => {
+      try {
+        const id = await verificarCedula(numero);
+        if (vigente) setVerificacion({ consulta: numero, id });
+      } catch {
+        if (vigente) setVerificacion({ consulta: numero, id: null, fallo: true });
+      }
+    }, 300);
+    return () => { vigente = false; window.clearTimeout(timer); };
+  }, [esCedula, numero]);
+  const resolviendo = esCedula && numero.replace(/\D/g, "").length >= 7 && verificacion?.consulta !== numero;
+  const falloVerificacion = esCedula && verificacion?.consulta === numero && verificacion.fallo;
   const resultados = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return sociosMock.filter((s) => {
+    return socios.filter((s) => {
+      if (esCedula && (verificacion?.consulta !== numero || verificacion.id !== s.id)) return false;
       if (soloActivos && !s.activo) return false;
       if (seccional !== "todas" && s.seccional !== seccional) return false;
-      if (!needle) return true;
-      return [s.nombre, s.apellido, `${s.nombre} ${s.apellido}`, s.cedula, s.especialidad].some((v) =>
+      if (!needle || esCedula) return true;
+      return [s.nombre, s.apellido, `${s.nombre} ${s.apellido}`, s.id, s.especialidad].some((v) =>
         v.toLowerCase().includes(needle),
       );
     });
-  }, [q, seccional, soloActivos]);
+  }, [q, seccional, soloActivos, socios, esCedula, numero, verificacion]);
 
   function limpiar() {
     setQ("");
@@ -59,7 +79,7 @@ export function Buscador() {
               className={`${campo} w-full`}
             >
               <option value="todas">Todas las seccionales</option>
-              {seccionalesDisponibles.map((s) => (
+              {seccionales.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>
@@ -77,12 +97,27 @@ export function Buscador() {
       </div>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <p className="mb-4 text-sm text-muted">
-          {resultados.length} {resultados.length === 1 ? "socio" : "socios"}
-          {seccional !== "todas" && ` en la seccional ${seccional}`}. Datos de prueba.
+        <p role="status" className="mb-4 min-h-[1.25rem] text-sm text-muted">
+          {!resolviendo && !falloVerificacion && <>
+            <span key={resultados.length} className="conteo-directorio">
+              {resultados.length} {resultados.length === 1 ? "socio" : "socios"}
+              {seccional !== "todas" && ` en la seccional ${seccional}`}.
+            </span>{" "}Datos de prueba.
+          </>}
         </p>
 
-        {resultados.length === 0 ? (
+        {resolviendo ? <p role="status" className="py-8 text-center text-muted">Verificando la cédula…</p>
+          : falloVerificacion ? <p role="alert">No pudimos verificar la cédula. Vuelve a intentarlo.</p>
+          : esCedula && verificacion?.consulta === numero && verificacion.id && resultados.length === 0 ? (
+            <div className="rounded-lg border border-rule bg-paper px-6 py-12 text-center">
+              <p role="status" className="font-semibold text-forest-950">Hay un perfil de ejemplo con esta cédula.</p>
+              <p className="mt-2 text-muted">Los filtros de seccional o de socios activos ocultan la coincidencia.</p>
+              <button type="button" onClick={() => { setSoloActivos(false); setSeccional("todas"); }}
+                className="mt-4 rounded-md bg-forest-800 px-5 py-2.5 font-semibold text-white hover:bg-forest-950">
+                Mostrar coincidencia
+              </button>
+            </div>
+          ) : resultados.length === 0 ? (
           <div className="rounded-lg border border-dashed border-rule bg-paper px-6 py-16 text-center">
             <p className="font-display text-2xl text-forest-950">Ningún socio coincide con la búsqueda</p>
             <p className="mt-2 text-muted">Revisa cómo escribiste el nombre o busca en todas las seccionales.</p>
@@ -95,17 +130,17 @@ export function Buscador() {
             </button>
           </div>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-secuencia="rejilla" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {resultados.map((s) => (
               <li key={s.id}>
               <Link
                 href={`/directorio/${s.id}`}
-                className="group relative block h-full overflow-hidden rounded-3xl bg-paper p-6 shadow-[0_1px_2px_rgba(15,46,37,0.06),0_14px_34px_-20px_rgba(15,46,37,0.35)] ring-1 ring-forest-950/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,46,37,0.08),0_22px_40px_-20px_rgba(15,46,37,0.45)] motion-reduce:transform-none"
+                className="group relative block h-full overflow-hidden rounded-3xl bg-paper p-6 shadow-[0_1px_2px_rgba(15,46,37,0.06),0_14px_34px_-20px_rgba(15,46,37,0.35)] ring-1 ring-forest-950/5 transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,46,37,0.08),0_22px_40px_-20px_rgba(15,46,37,0.45)] motion-reduce:transition-none"
               >
                 <div className="flex items-start justify-between gap-3">
                   <AvatarAnillos iniciales={`${s.nombre[0]}${s.apellido[0]}`} activo={s.activo} />
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${
                       s.activo ? "bg-forest-100 text-forest-800" : "bg-sand text-muted"
                     }`}
                   >
@@ -122,7 +157,7 @@ export function Buscador() {
                 </div>
 
                 {/* Primario: el nombre */}
-                <h2 className="mt-5 text-2xl leading-tight text-forest-950" style={{ fontStretch: "74%" }}>
+                <h2 className="mt-5 text-2xl leading-tight text-forest-950">
                   {s.nombre} {s.apellido}
                 </h2>
                 {/* Secundario: dónde y en qué trabaja */}
@@ -131,7 +166,7 @@ export function Buscador() {
                 </p>
                 {/* Terciario: datos de identificación */}
                 <p className="mt-5 rounded-2xl bg-sand/70 px-4 py-2.5 text-sm tabular-nums text-muted">
-                  {s.cedula} · promoción {s.promocion} · socio {s.id}
+                  Promoción {s.promocion} · socio {s.id}
                 </p>
                 <p className="mt-4 text-sm font-semibold text-forest-800 group-hover:underline">
                   Ver perfil

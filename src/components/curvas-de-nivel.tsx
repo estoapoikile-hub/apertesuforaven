@@ -64,9 +64,9 @@ export function CurvasDeNivel({ className = "" }: { className?: string }) {
         }),
       )}
       {/* Cumbre */}
-      <g className="aparecer" style={{ animationDelay: "1.6s" }}>
+      <g className="aparecer hidden lg:block" style={{ animationDelay: "1.6s" }}>
         <path d="M820 289 l7 12 h-14 z" fill="#f1b82d" />
-        <text x="836" y="300" fill="#f8dc8f" fontSize="17" fontWeight="600" fontFamily="var(--font-archivo)">
+        <text x="836" y="300" fill="#f8dc8f" fontSize="17" fontWeight="600">
           Pico Bolívar, 4978 m
         </text>
       </g>

@@ -1,17 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CurvasDeNivel } from "@/components/curvas-de-nivel";
+import { PortadaMovimiento } from "@/components/portada-movimiento";
+import { CabeceraPaisajes } from "@/components/cabecera-paisajes";
+import { ListaEntradas } from "@/components/lista-entradas";
+import { AvisoRecenso } from "@/components/aviso-recenso";
+import { paisajes } from "@/lib/paisajes";
 import { rolInfo } from "@/lib/auth/demo-users";
-import { sociosMock, seccionalesDisponibles } from "@/lib/mock-socios";
-
-const bosqueSol =
-  "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1400&q=80";
-const bosqueNiebla =
-  "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=80";
-const sendero =
-  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=80";
-const hoja =
-  "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1400&q=80";
 
 const timeline = [
   {
@@ -43,22 +37,22 @@ const timeline = [
 
 const compromisos = [
   {
-    img: bosqueNiebla,
-    alt: "Bosque nublado venezolano",
+    img: "/forestal/rio-y-claros.webp",
+    alt: "Río rodeado de bosque y claros",
     titulo: "Proteger el patrimonio forestal",
     texto:
       "Manejo sostenible, conservación de cuencas y prevención de incendios, siempre con criterio técnico.",
   },
   {
-    img: sendero,
-    alt: "Bosque con luz entre los árboles",
+    img: "/forestal/bosque-arroyo.webp",
+    alt: "Arroyo entre los árboles del bosque",
     titulo: "Acompañar al socio",
     texto:
       "Formación continua, carné digital y solvencia gremial para cada perito y técnico superior forestal.",
   },
   {
-    img: hoja,
-    alt: "Hoja verde en detalle",
+    img: "/forestal/ramas-y-follaje.webp",
+    alt: "Ramas y follaje de un árbol",
     titulo: "Representar al gremio",
     texto:
       "Interlocución ante el Estado, las universidades y el sector privado en todo lo que afecta al ejercicio forestal.",
@@ -73,68 +67,58 @@ const niveles = [
 
 export default function Home() {
   return (
-    <div>
-      {/* PORTADA: curvas de nivel de la sierra */}
-      <section className="relative isolate overflow-hidden bg-forest-950 text-white">
-        <CurvasDeNivel className="absolute inset-0 -z-10 h-full w-full" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950 via-forest-950/75 to-transparent" />
-
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-24 sm:pt-32">
-          <p className="aparecer max-w-lg text-[15px] text-forest-200">
+    <PortadaMovimiento>
+      <AvisoRecenso />
+      <CabeceraPaisajes fotos={paisajes.map(({ src, posicion }) => ({ src, posicion }))}>
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:pt-24 sm:pb-16 lg:pt-32">
+          <p className="aparecer max-w-lg text-[0.9375rem] text-white/90">
             Asociación de Peritos y Técnicos Superiores Forestales de Venezuela
           </p>
           <h1
-            className="aparecer mt-5 max-w-3xl text-[2.9rem] text-white sm:text-7xl lg:text-[5.4rem]"
-            style={{ animationDelay: "0.1s", fontStretch: "70%" }}
+            className="aparecer mt-5 max-w-[51rem] text-balance text-[clamp(2.25rem,5.7vw,4.65rem)] text-white"
+            style={{ animationDelay: "0.1s" }}
           >
             Los técnicos que miden, cuidan y defienden el bosque venezolano
           </h1>
           <p
-            className="aparecer mt-7 max-w-xl text-lg leading-relaxed text-forest-100/85"
+            className="aparecer mt-7 max-w-xl text-lg leading-relaxed text-white/95"
             style={{ animationDelay: "0.2s" }}
           >
             Somos el gremio de los egresados de la escuela forestal de Mérida,
-            fundada por decreto de Rómulo Gallegos en 1948.
+            fundada por decreto de Rómulo Gallegos en&nbsp;1948.
           </p>
-          <div className="aparecer mt-10 flex flex-wrap gap-3" style={{ animationDelay: "0.3s" }}>
+          <div className="aparecer portada-acciones mt-10" style={{ animationDelay: "0.3s" }}>
+            <Link
+              href="/registro"
+              className="relative isolate overflow-hidden rounded-md border border-transparent bg-gold-500 font-semibold text-forest-950 transition-colors hover:bg-gold-200"
+            >
+              <span aria-hidden="true" className="portada-brillo-registro" />
+              Recenso y nuevo ingreso
+            </Link>
             <Link
               href="/directorio"
-              className="rounded-md bg-gold-500 px-6 py-3.5 font-semibold text-forest-950 transition hover:bg-gold-200"
+              className="rounded-md border border-white/30 font-semibold text-white transition hover:border-white/60 hover:bg-white/5"
             >
               Buscar un socio
             </Link>
             <Link
               href="/login"
-              className="rounded-md border border-white/30 px-6 py-3.5 font-semibold text-white transition hover:border-white/60 hover:bg-white/5"
+              className="rounded-md border border-white/30 font-semibold text-white transition hover:border-white/60 hover:bg-white/5"
             >
               Entrar a mi panel
             </Link>
           </div>
-
-          <dl className="mt-20 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
-            {[
-              ["1948", "año de fundación de la escuela"],
-              [seccionalesDisponibles.length.toString(), "seccionales en el país"],
-              [sociosMock.length.toString(), "socios en el directorio"],
-            ].map(([k, v]) => (
-              <div key={v}>
-                <dt className="sr-only">{v}</dt>
-                <dd className="font-display text-3xl text-white sm:text-4xl">{k}</dd>
-                <dd className="mt-1 text-sm text-forest-200">{v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </section>
+      </CabeceraPaisajes>
 
       {/* HISTORIA */}
-      <section className="mx-auto max-w-6xl px-4 py-24">
+      <section data-portada="historia" className="mx-auto max-w-6xl px-4 py-24">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="max-w-xl text-4xl text-forest-950 sm:text-5xl">
+            <h2 data-revelar className="max-w-xl text-4xl text-forest-950 sm:text-5xl">
               De la Escuela de Capacitación Forestal a la ETSUFOR
             </h2>
-            <p className="font-prose prose-measure mt-8 text-lg text-foreground/85">
+            <p data-revelar className="font-prose prose-measure mt-8 text-lg text-foreground/85">
               El gremio nace en Mérida. En 1948 el presidente Rómulo Gallegos,
               autor de <em>Doña Bárbara</em>, firmó el decreto que fundó la
               Escuela de Ingeniería Forestal. De ella salió la Escuela de
@@ -143,13 +127,14 @@ export default function Home() {
               Técnica Superior Forestal (ETSUFOR) de la Universidad de Los Andes.
             </p>
 
-            <ol className="mt-14">
+            <ol data-secuencia className="mt-14">
               {timeline.map((t) => (
                 <li
                   key={t.year}
-                  className="grid grid-cols-[5.5rem_1fr] gap-6 border-t border-rule py-5 sm:grid-cols-[7rem_1fr]"
+                  className="portada-hito grid grid-cols-[5.5rem_1fr] gap-6 border-t border-rule py-5 sm:grid-cols-[7rem_1fr]"
                 >
-                  <p className="font-display text-3xl text-forest-800" style={{ fontStretch: "70%" }}>
+                  <span className="portada-acento-hito" aria-hidden="true" />
+                  <p className="font-display text-3xl text-forest-800">
                     {t.year}
                   </p>
                   <div>
@@ -161,11 +146,11 @@ export default function Home() {
             </ol>
           </div>
 
-          <figure className="lg:col-span-5 lg:pt-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+          <figure data-revelar className="lg:col-span-5 lg:pt-3">
+            <div className="portada-ventana-foto relative aspect-[4/5] overflow-hidden rounded-lg">
               <Image
-                src={bosqueSol}
-                alt="Bosque con la luz del amanecer"
+                src="/forestal/sotobosque-y-arroyo.webp"
+                alt="Hojas del sotobosque con un arroyo al fondo"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 40vw, 100vw"
@@ -180,15 +165,15 @@ export default function Home() {
       </section>
 
       {/* COMPROMISOS */}
-      <section className="bg-forest-100/60">
+      <section data-portada="compromisos" className="bg-forest-100/60">
         <div className="mx-auto max-w-6xl px-4 py-24">
-          <h2 className="max-w-2xl text-4xl text-forest-950 sm:text-5xl">
+          <h2 data-revelar className="max-w-2xl text-4xl text-forest-950 sm:text-5xl">
             Tres compromisos guían al gremio
           </h2>
-          <div className="mt-14 grid gap-10 sm:grid-cols-3">
+          <div data-secuencia="tercios" className="mt-14 grid gap-10 sm:grid-cols-3">
             {compromisos.map((m) => (
               <article key={m.titulo}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                <div className="portada-ventana-foto relative aspect-[4/3] overflow-hidden rounded-lg">
                   <Image
                     src={m.img}
                     alt={m.alt}
@@ -206,8 +191,8 @@ export default function Home() {
       </section>
 
       {/* LA PLATAFORMA */}
-      <section className="mx-auto max-w-6xl px-4 py-24">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <section data-portada="paneles" className="mx-auto max-w-6xl px-4 py-24">
+        <div data-revelar className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2 className="text-4xl text-forest-950 sm:text-5xl">
               Cada miembro del gremio tiene su panel
@@ -225,7 +210,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-3">
+        <div data-secuencia="paneles" className="mt-12 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-3">
           {niveles.map((n) => (
             <div key={n.rol} className="bg-paper p-7">
               <h3 className="text-2xl text-forest-950">{n.titulo}</h3>
@@ -241,6 +226,18 @@ export default function Home() {
           ))}
         </div>
       </section>
-    </div>
+
+      <section id="blog-forestal" aria-labelledby="titulo-blog" className="scroll-mt-20 border-b border-rule bg-background">
+        <div className="mx-auto max-w-6xl px-4 py-[clamp(3rem,6vw,5.5rem)]">
+          <div data-revelar className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-forest-800 pb-3">
+            <h2 id="titulo-blog" className="text-[clamp(2rem,4vw,3.25rem)] text-forest-950">Blog forestal</h2>
+            <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-800 hover:underline">
+              Ver todas las entradas <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ListaEntradas portada />
+        </div>
+      </section>
+    </PortadaMovimiento>
   );
 }

@@ -26,15 +26,15 @@ export function PanelShell({
     <div>
       {/* Cabecera del panel */}
       <section className="relative overflow-hidden bg-forest-950 text-white">
-                <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-12">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="">
+            <div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tono[user.rol]}`}
               >
                 {info.titulo}
               </span>
-              <h1 className="mt-4 text-3xl font-medium sm:text-4xl">{titulo}</h1>
+              <h1 className="aparecer mt-4 text-3xl font-semibold sm:text-4xl">{titulo}</h1>
               <p className="mt-2 max-w-xl text-forest-100/75">{subtitulo}</p>
             </div>
 
@@ -44,14 +44,14 @@ export function PanelShell({
                   {user.iniciales}
                 </span>
                 <div className="leading-tight">
-                  <p className="font-medium">{user.nombre}</p>
+                  <p className="font-semibold">{user.nombre}</p>
                   <p className="text-xs text-forest-100/60">{user.cargo}</p>
                 </div>
               </div>
               <form action={logout}>
                 <button
                   type="submit"
-                  className="border border-white/25 px-3.5 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10"
+                  className="accion-tactil border border-white/25 px-3.5 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10"
                 >
                   Salir
                 </button>
@@ -68,7 +68,7 @@ export function PanelShell({
             <span className="font-semibold text-forest-950">Modo demostración.</span>{" "}
             Los datos son de prueba y los cambios no se guardan.
           </p>
-          <Link href="/login" className="font-medium text-forest-800 underline-offset-4 hover:underline">
+          <Link href="/login" className="font-semibold text-forest-800 underline-offset-4 hover:underline">
             Probar con otra cuenta
           </Link>
         </div>
@@ -83,7 +83,7 @@ export function PanelShell({
 export function PermisosRol({ user }: { user: DemoUser }) {
   const info = rolInfo[user.rol];
   return (
-    <aside className="rounded-lg border border-rule bg-paper p-6">
+    <aside data-revelar className="rounded-lg border border-rule bg-paper p-6">
       <h2 className="font-display text-xl text-forest-950">Qué puede hacer este rol</h2>
       <ul className="mt-4 space-y-2.5 text-sm text-forest-900/85">
         {info.puede.map((p) => (
@@ -117,7 +117,7 @@ export function Kpis({ items }: { items: { k: string; v: string; nota?: string }
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule lg:grid-cols-4">
       {items.map((i) => (
         <div key={i.v} className="bg-paper px-5 py-6">
-          <p className="font-display text-4xl text-forest-950" style={{ fontStretch: "70%" }}>{i.k}</p>
+          <p className="font-display text-4xl text-forest-950">{i.k}</p>
           <p className="mt-1 text-sm text-muted">{i.v}</p>
           {i.nota && <p className="mt-2 text-xs text-gold-700">{i.nota}</p>}
         </div>
@@ -136,7 +136,7 @@ export function Bloque({
   children: ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-rule bg-paper">
+    <section data-revelar className="overflow-hidden rounded-lg border border-rule bg-paper">
       <div className="flex items-center justify-between gap-4 border-b border-rule px-6 py-4">
         <h2 className="font-display text-xl text-forest-900">{titulo}</h2>
         {accion}
@@ -151,12 +151,12 @@ export function PanelSkeleton() {
     <div>
       <div className="h-[190px] bg-forest-950" />
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="grid animate-pulse grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-4">
+        <div className="grid motion-safe:animate-pulse grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="h-[110px] bg-paper" />
           ))}
         </div>
-        <div className="mt-8 h-80 animate-pulse border border-rule bg-paper" />
+        <div className="mt-8 h-80 motion-safe:animate-pulse border border-rule bg-paper" />
       </div>
     </div>
   );
@@ -165,7 +165,7 @@ export function PanelSkeleton() {
 export function EstadoPill({ ok, si, no }: { ok: boolean; si: string; no: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
         ok ? "bg-forest-100 text-forest-800" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
       }`}
     >

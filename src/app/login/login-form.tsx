@@ -30,8 +30,8 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
   }
 
   return (
-    <div className="">
-      <h1 className="text-4xl text-forest-950 sm:text-5xl">
+    <div>
+      <h1 className="aparecer text-4xl text-forest-950 sm:text-5xl">
         Entra a tu panel
       </h1>
       <p className="mt-3 max-w-md text-forest-900/70">
@@ -64,7 +64,7 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
           <button
             type="button"
             onClick={() => setVerClave((v) => !v)}
-            className="text-xs font-medium text-forest-700 hover:text-forest-900"
+            className="text-xs font-semibold text-forest-700 hover:text-forest-900"
           >
             {verClave ? "Ocultar" : "Mostrar"}
           </button>
@@ -87,7 +87,7 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
         {state?.error && (
           <p
             role="alert"
-            className="mt-4 flex items-start gap-2 border-l-2 border-red-700 bg-red-50 px-3 py-2.5 text-sm text-red-900"
+            className="aparecer mt-4 flex items-start gap-2 border-l-2 border-red-700 bg-red-50 px-3 py-2.5 text-sm text-red-900"
           >
             {state.error}
           </p>
@@ -96,11 +96,12 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
         <button
           type="submit"
           disabled={pending}
-          className="group mt-7 flex w-full items-center justify-center gap-2 bg-forest-800 py-3.5 text-sm font-semibold text-white transition hover:bg-forest-900 disabled:cursor-wait disabled:opacity-70"
+          aria-busy={pending}
+          className="accion-tactil group mt-7 flex w-full items-center justify-center gap-2 bg-forest-800 py-3.5 text-sm font-semibold text-white transition hover:bg-forest-900 disabled:cursor-wait disabled:opacity-70"
         >
           {pending ? (
             <>
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              <span aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin rounded-full border-2 border-white/30 border-t-white" />
               Entrando…
             </>
           ) : (
@@ -124,7 +125,7 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
           Toca una cuenta para rellenar el formulario y pulsa «Entrar».
         </p>
 
-        <ul className="mt-5 space-y-2.5">
+        <ul data-secuencia className="mt-5 space-y-2.5">
           {cuentas.map((c) => {
             const activa = elegida === c.email;
             return (
@@ -133,7 +134,7 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
                   type="button"
                   onClick={() => usarCuenta(c)}
                   aria-pressed={activa}
-                  className={`group flex w-full items-center gap-4 rounded-lg border px-4 py-3.5 text-left transition ${
+                  className={`accion-tactil group flex w-full items-center gap-4 rounded-lg border px-4 py-3.5 text-left transition ${
                     activa
                       ? "border-forest-700 bg-forest-100/60 ring-1 ring-forest-700"
                       : "border-rule bg-paper hover:border-forest-500 hover:bg-forest-100/30"
@@ -153,16 +154,14 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
                     </span>
                     <span className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-muted">
                       <span className="truncate">{c.email}</span>
-                      <span className="font-medium text-forest-800">{c.password}</span>
+                      <span className="font-semibold text-forest-800">{c.password}</span>
                     </span>
                   </span>
                   <span
                     aria-hidden
-                    className={`text-sm transition ${
-                      activa ? "text-forest-800" : "text-muted/50 group-hover:translate-x-0.5 group-hover:text-forest-700"
-                    }`}
+                    className={`inline-grid w-4 shrink-0 place-items-center text-sm font-semibold text-forest-800 motion-safe:transition-[opacity,transform] motion-safe:duration-150 ${activa ? "opacity-100" : "opacity-0 motion-safe:scale-90"}`}
                   >
-                    {activa ? "✓" : ""}
+                    ✓
                   </span>
                 </button>
               </li>

@@ -1,3 +1,4 @@
+import "server-only";
 import type { Seccional, Socio } from "./types";
 import { sociosMock, seccionalesDisponibles } from "./mock-socios";
 

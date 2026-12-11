@@ -15,6 +15,8 @@ export function AvatarAnillos({
         {[25, 21.5].map((r, i) => (
           <ellipse
             key={r}
+            className={grande ? "anillo-perfil" : undefined}
+            pathLength={grande ? 1 : undefined}
             cx={28 + i * 0.6}
             cy={28 - i * 0.4}
             rx={r}
@@ -28,7 +30,6 @@ export function AvatarAnillos({
       </svg>
       <span
         className={`relative font-display ${grande ? "text-4xl" : "text-lg"} ${activo ? "text-gold-200" : "text-forest-950"}`}
-        style={{ fontStretch: "80%" }}
       >
         {iniciales}
       </span>
