@@ -251,3 +251,31 @@ h2 { line-height: 1.12; }
     }
   }
 }
+
+/* Tarjeta animada del presidente actual en la portada */
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+@keyframes pulso-insignia {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: .92; }
+}
+@keyframes brillo-tarjeta {
+  from { transform: translateX(-130%) skewX(-18deg); }
+  to { transform: translateX(240%) skewX(-18deg); }
+}
+.tarjeta-presidente-foto { animation: ken-burns 14s ease-in-out infinite alternate; }
+.tarjeta-presidente-insignia { animation: pulso-insignia 2.6s ease-in-out infinite; }
+.tarjeta-presidente-brillo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%);
+  animation: brillo-tarjeta 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-presidente-foto,
+  .tarjeta-presidente-insignia,
+  .tarjeta-presidente-brillo { animation: none; }
+}

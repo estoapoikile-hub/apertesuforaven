@@ -185,10 +185,11 @@ export default function Home() {
                 alt="Retrato de Juan B. Ramírez, presidente actual de APERTESUFORAVEN"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                className="tarjeta-presidente-foto object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/25 to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full bg-forest-100 px-3 py-1 text-[11px] font-semibold text-forest-800">
+              <span className="tarjeta-presidente-brillo" aria-hidden="true" />
+              <span className="tarjeta-presidente-insignia absolute left-4 top-4 rounded-full bg-forest-100 px-3 py-1 text-[11px] font-semibold text-forest-800">
                 Presidencia actual
               </span>
               <div className="absolute inset-x-0 bottom-0 p-5">
