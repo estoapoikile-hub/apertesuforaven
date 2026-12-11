@@ -74,3 +74,20 @@ export function totalNacional(lista: ResumenIngresos[]): ResumenIngresos {
     { seccional: null, cuotasBs: 0, pagosCuotas: 0, tasasBs: 0, ingresosAprobados: 0, totalBs: 0 },
   );
 }
+
+/** Bolívares de cuotas cobrados por mes en el año; opcionalmente de una seccional. */
+export async function cuotasPorMes(opciones: { anio?: number; seccional?: Seccional } = {}): Promise<number[]> {
+  const anio = opciones.anio ?? anioActual();
+  let consulta = servicio()
+    .from("cuotas")
+    .select("mes, monto_bs, socios!inner(seccional)")
+    .eq("anio", anio);
+  if (opciones.seccional) consulta = consulta.eq("socios.seccional", opciones.seccional);
+  const { data, error } = await consulta;
+  if (error) return new Array(12).fill(0);
+  const meses = new Array(12).fill(0) as number[];
+  for (const fila of (data ?? []) as unknown as { mes: number; monto_bs: string }[]) {
+    meses[fila.mes - 1] += numero(fila.monto_bs);
+  }
+  return meses;
+}

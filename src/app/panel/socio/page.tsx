@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { expedienteAutorizado } from "@/lib/mock-expedientes";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
-import { sociosMock } from "@/lib/mock-socios";
-import { esSolvente, eventosSocio, mesesCuota, oportunidades } from "@/lib/mock-panel";
+import { obtenerSocio } from "@/lib/datos/socios";
+import { estadoCuotas } from "@/lib/datos/cuotas";
+import { anioActual, MESES } from "@/lib/datos/tipos";
+import { eventosSocio, oportunidades } from "@/lib/contenido";
 import { Bloque, EstadoPill, PanelShell, PanelSkeleton, PermisosRol } from "../_components/shell";
 
 export const metadata: Metadata = { title: "Mi panel | APERTESUFORAVEN" };
@@ -17,7 +18,7 @@ export default function SocioPage() {
   );
 }
 
-/** Patrón tipo QR, determinista (solo decorativo en la demo). */
+/** Patrón tipo QR, determinista (solo decorativo). */
 function CodigoVerificacion({ semilla }: { semilla: string }) {
   const n = 21;
   let h = [...semilla].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -53,15 +54,18 @@ function CodigoVerificacion({ semilla }: { semilla: string }) {
 
 async function SocioPanel() {
   const user = await requireRole("socio");
-  const socio = sociosMock.find((s) => s.id === user.socioId);
-  const solvente = socio ? esSolvente(socio) : false;
-  const mesActual = 10; // noviembre (0 = enero)
+  const anio = anioActual();
+  const socio = user.socioId ? await obtenerSocio(user.socioId) : null;
+  const { mesesPagados, solvente } = socio
+    ? await estadoCuotas(socio.id, anio).catch(() => ({ mesesPagados: [] as number[], solvente: false }))
+    : { mesesPagados: [] as number[], solvente: false };
+  const mesEnCurso = Number(new Intl.DateTimeFormat("es-VE", { month: "numeric", timeZone: "America/Caracas" }).format(new Date()));
 
   return (
     <PanelShell
       user={user}
       titulo={`Hola, ${user.nombre.split(" ")[0]}`}
-      subtitulo="Tu carné digital, tu solvencia y las novedades del gremio."
+      subtitulo="Tu carné digital, tu solvencia real y las novedades del gremio."
     >
       <div className="grid gap-8 lg:grid-cols-5">
         {/* Carné digital */}
@@ -78,20 +82,20 @@ async function SocioPanel() {
                 </p>
                 <p className="mt-1 font-display text-lg">APERTESUFORAVEN</p>
               </div>
-              <EstadoPill ok={solvente} si="Solvente 2026" no="Cuota pendiente" />
+              <EstadoPill ok={solvente} si={`Solvente ${anio}`} no="Cuota pendiente" />
             </div>
 
             <div className="relative mt-8 flex items-end justify-between gap-6">
               <div className="min-w-0">
-                <p className="font-display text-3xl leading-tight sm:text-[2.1rem]">{user.nombre}</p>
-                <p className="mt-1 text-sm text-forest-100/75">{user.cargo ?? "Socio de APERTESUFORAVEN"}</p>
+                <p className="font-display text-3xl leading-tight sm:text-[2.1rem]">{socio ? `${socio.nombre} ${socio.apellido}` : user.nombre}</p>
+                <p className="mt-1 text-sm text-forest-100/75">{socio?.especialidad ?? "Socio de APERTESUFORAVEN"}</p>
 
                 <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
                   {[
-                    ["Cédula", socio ? expedienteAutorizado(user, socio.id)?.cedula : "—"],
-                    ["N.º de socio", socio?.id ?? "—"],
-                    ["Seccional", user.seccional ?? "—"],
-                    ["Promoción", socio?.promocion.toString() ?? "—"],
+                    ["Cédula", socio?.cedula ?? "—"],
+                    ["N.º de socio", socio?.numero_socio ?? "—"],
+                    ["Seccional", socio?.seccional ?? user.seccional ?? "—"],
+                    ["Promoción", socio?.promocion?.toString() ?? "—"],
                   ].map(([k, v]) => (
                     <div key={k}>
                       <dt className="text-xs text-forest-100/55">{k}</dt>
@@ -106,13 +110,7 @@ async function SocioPanel() {
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs">
-            {socio && <Link href={`/panel/expedientes/${socio.id}`} className="font-semibold text-forest-800 underline">Mi ficha profesional de ejemplo</Link>}
-            <button type="button" className="font-semibold text-forest-700 hover:text-forest-900">
-              Descargar PDF
-            </button>
-            <button type="button" className="font-semibold text-forest-700 hover:text-forest-900">
-              Añadir al móvil
-            </button>
+            {socio && <Link href={`/panel/expedientes/${socio.id}`} className="font-semibold text-forest-800 underline">Mi ficha profesional</Link>}
             <span className="text-muted">Cualquiera puede verificarlo en el directorio público.</span>
           </div>
         </div>
@@ -125,13 +123,13 @@ async function SocioPanel() {
       {/* Cuotas */}
       <div className="mt-8">
         <Bloque
-          titulo="Mis cuotas 2026"
-          accion={<span className="text-xs text-muted">Especialidad: {socio?.especialidad}</span>}
+          titulo={`Mis cuotas ${anio}`}
+          accion={<span className="text-xs text-muted">{mesesPagados.length} de 12 meses registrados por tu seccional</span>}
         >
           <div className="grid grid-cols-4 gap-px bg-rule sm:grid-cols-6 lg:grid-cols-12">
-            {mesesCuota.map((m, i) => {
-              const pagado = solvente ? i <= mesActual : i < 6;
-              const futuro = i > mesActual;
+            {MESES.map((m, i) => {
+              const pagado = mesesPagados.includes(i + 1);
+              const futuro = i + 1 > mesEnCurso;
               return (
                 <div key={m} className="bg-paper px-3 py-4 text-center">
                   <p className="text-xs text-muted">{m}</p>
@@ -156,8 +154,9 @@ async function SocioPanel() {
               <li key={o.titulo} className="group px-6 py-4 transition hover:bg-forest-100/25">
                 <p className="font-semibold text-forest-900">{o.titulo}</p>
                 <p className="mt-0.5 text-xs text-muted">
-                  {o.empresa} · {o.lugar} · {o.tipo}
+                  {o.lugar} · {o.tipo}
                 </p>
+                <p className="mt-1 text-sm text-forest-900/70">{o.detalle}</p>
               </li>
             ))}
           </ul>
