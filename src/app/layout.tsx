@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { Marca } from "@/components/marca";
 import { EntradasScroll } from "@/components/entradas-scroll";
+import { ChatAyuda } from "@/components/chat-ayuda";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -48,6 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
 
         <main className="flex-1">{children}</main>
+
+        <ChatAyuda />
 
         <footer className="mt-24 bg-forest-950 text-forest-100">
           <div className="mx-auto max-w-6xl px-4 py-14">
