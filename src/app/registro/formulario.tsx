@@ -120,7 +120,8 @@ export function Formulario({ recibido }: { recibido: (recibo: Recibo) => void })
         </Grupo>
         <Grupo titulo="Formación académica">
           <Campo ref={limitarGraduacion} name="graduacion" etiqueta="Año de graduación" type="number" inputMode="numeric" min={1900} />
-          <label className="registro-campo">
+          <Campo name="nombrePromocion" etiqueta="Nombre de la promoción (opcional)" maxLength={160} required={false} />
+          <label className="registro-campo registro-ancho">
             <span>Copia del título</span>
             <input ref={tituloArchivo} name="titulo" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required aria-describedby="registro-titulo-ayuda" />
             <small id="registro-titulo-ayuda">PDF, JPG o PNG de hasta 3 MB.</small>

@@ -1,3 +1,4 @@
+import { nombreAsociacion } from "@/lib/asociacion";
 import Image from "next/image";
 
 export function Marca({ claro = false }: { claro?: boolean }) {
@@ -17,8 +18,8 @@ export function Marca({ claro = false }: { claro?: boolean }) {
         >
           APERTESUFORAVEN
         </span>
-        <span className={`hidden text-xs sm:block ${claro ? "text-forest-200" : "text-muted"}`}>
-          Peritos y técnicos superiores forestales
+        <span className={`hidden max-w-[16rem] text-xs lg:block ${claro ? "text-forest-200" : "text-muted"}`}>
+          {nombreAsociacion}
         </span>
       </span>
     </span>

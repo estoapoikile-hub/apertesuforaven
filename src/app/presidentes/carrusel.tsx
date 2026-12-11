@@ -10,14 +10,18 @@ export function CarruselPresidentes({ presidentes }: { presidentes: Presidente[]
   const [pausado, setPausado] = useState(false);
 
   useEffect(() => {
-    const calcular = () => setPorVista(window.innerWidth >= 768 ? 3 : 1);
+    const escritorio = window.matchMedia("(min-width: 48rem)");
+    const calcular = () => {
+      const visibles = escritorio.matches ? 3 : 1;
+      setPorVista(visibles);
+      setIndice((i) => Math.min(i, Math.max(0, presidentes.length - visibles)));
+    };
     calcular();
-    window.addEventListener("resize", calcular);
-    return () => window.removeEventListener("resize", calcular);
-  }, []);
+    escritorio.addEventListener("change", calcular);
+    return () => escritorio.removeEventListener("change", calcular);
+  }, [presidentes.length]);
 
   const maxIndice = Math.max(0, presidentes.length - porVista);
-  useEffect(() => setIndice((i) => Math.min(i, maxIndice)), [maxIndice]);
 
   const avanzar = useCallback(() => setIndice((i) => (i >= maxIndice ? 0 : i + 1)), [maxIndice]);
 
@@ -38,7 +42,7 @@ export function CarruselPresidentes({ presidentes }: { presidentes: Presidente[]
           style={{ transform: `translateX(-${(indice * 100) / porVista}%)` }}
         >
           {presidentes.map((p, i) => (
-            <article key={p.slug} className="w-full shrink-0 px-2 sm:w-1/3 sm:px-3">
+            <article key={p.slug} className="w-full shrink-0 px-2 md:w-1/3 sm:px-3">
               <div className="group relative h-full overflow-hidden rounded-3xl bg-forest-950 shadow-[0_1px_2px_rgba(15,46,37,0.06),0_18px_40px_-20px_rgba(15,46,37,0.4)] ring-1 ring-forest-950/5 transition duration-300 motion-safe:hover:-translate-y-1 motion-reduce:transition-none">
                 <div className="relative aspect-square overflow-hidden">
                   <Image
@@ -61,7 +65,7 @@ export function CarruselPresidentes({ presidentes }: { presidentes: Presidente[]
                       </span>
                     )}
                     <span className="rounded-full bg-forest-950/60 px-3 py-1 text-[11px] font-semibold text-gold-200 backdrop-blur">
-                      N.º {i + 1} de {presidentes.length}
+                      Foto {i + 1} de {presidentes.length}
                     </span>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-4">

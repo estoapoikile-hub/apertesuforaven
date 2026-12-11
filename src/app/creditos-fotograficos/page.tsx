@@ -5,7 +5,7 @@ import { paisajes } from "@/lib/paisajes";
 
 export const metadata: Metadata = {
   title: "Créditos fotográficos | APERTESUFORAVEN",
-  description: "Fotografías de los parques nacionales venezolanos que aparecen en la portada, sus autores y licencias.",
+  description: "Fotografías de los paisajes venezolanos que aparecen en la portada, sus autores y licencias.",
 };
 
 export default function CreditosFotograficos() {

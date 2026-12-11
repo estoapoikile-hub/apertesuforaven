@@ -1,3 +1,4 @@
+import { nombreAsociacion } from "@/lib/asociacion";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
@@ -15,9 +16,9 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "APERTESUFORAVEN — Asociación de Peritos y Técnicos Superiores Forestales de Venezuela",
+  title: `APERTESUFORAVEN — ${nombreAsociacion}`,
   description:
-    "Asociación gremial de los peritos y técnicos superiores forestales de Venezuela. Directorio público verificable, seccionales regionales y acceso privado para socios.",
+    `${nombreAsociacion}. Directorio público, seccionales regionales y acceso para socios.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -61,8 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <div className="md:col-span-2">
                 <Marca claro />
                 <p className="mt-5 max-w-sm text-sm leading-relaxed text-forest-100/75">
-                  Asociación de Peritos y Técnicos Superiores Forestales de
-                  Venezuela. Egresados de la Escuela Técnica Superior Forestal
+                  {nombreAsociacion}. Egresados de la Escuela Técnica Superior Forestal
                   de la Universidad de Los Andes, en Mérida.
                 </p>
               </div>
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li><Link href="/registro" className="hover:text-white">Censo gremial</Link></li>
                   <li><Link href="/directorio" className="hover:text-white">Directorio público</Link></li>
                   <li><Link href="/seccionales" className="hover:text-white">Seccionales</Link></li>
-                  <li><Link href="/presidentes" className="hover:text-white">Presidentes</Link></li>
+                  <li><Link href="/presidentes" className="hover:text-white">Presidentes · Archivo parcial en actualización</Link></li>
                   <li><Link href="/nosotros" className="hover:text-white">Nosotros</Link></li>
                   <li><Link href="/blog" className="hover:text-white">Blog forestal</Link></li>
                   <li><Link href="/login" className="hover:text-white">Entrar a mi panel</Link></li>

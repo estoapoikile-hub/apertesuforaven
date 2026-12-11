@@ -73,6 +73,7 @@ export async function validarSolicitud(form: FormData) {
     edad: entero(form, "edad", "edad", 1, 120),
     ubicacion: texto(form, "ubicacion", "ubicación", 240),
     graduacion: entero(form, "graduacion", "año de graduación", 1900, anio),
+    nombrePromocion: texto(form, "nombrePromocion", "nombre de la promoción", 160, false),
     academico: texto(form, "academico", "perfil académico", 3000),
     profesional: texto(form, "profesional", "perfil profesional", 3000),
     cursos: texto(form, "cursos", "títulos y cursos adicionales", 3000, false),

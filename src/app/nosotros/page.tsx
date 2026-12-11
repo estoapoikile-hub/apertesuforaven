@@ -1,3 +1,4 @@
+import { nombreAsociacion, avisoPresidentes } from "@/lib/asociacion";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -39,12 +40,12 @@ export default function NosotrosPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/80 to-forest-950" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 py-24 sm:py-28">
-          <h1 className="aparecer max-w-3xl text-5xl sm:text-7xl">
+          <h1 className="aparecer max-w-3xl text-[clamp(2.25rem,12vw,3rem)] sm:text-7xl">
             Un gremio técnico con raíces universitarias
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-forest-100/85">
-            APERTESUFORAVEN representa a los peritos y técnicos superiores
-            forestales de Venezuela, formados en la ETSUFOR de la Universidad
+            APERTESUFORAVEN representa a los peritos y técnicos superiores universitarios
+            forestales, ambientales y afines de Venezuela, formados en la ETSUFOR de la Universidad
             de Los Andes.
           </p>
         </div>
@@ -56,8 +57,7 @@ export default function NosotrosPage() {
           <aside className="lg:col-span-4 lg:sticky lg:top-28">
             <div data-revelar className="rule-top pt-6">
               <p className="mt-3 font-display text-xl text-forest-900">
-                Asociación de Peritos, Técnicos Superiores Forestales y
-                Ambientales y Afines de Venezuela
+                {nombreAsociacion}
               </p>
             </div>
             <dl data-secuencia className="mt-8 space-y-5 text-sm">
@@ -113,9 +113,7 @@ export default function NosotrosPage() {
 
             <div data-secuencia className="font-prose prose-measure mt-8 space-y-6 text-foreground/85">
               <p className="text-xl">
-                APERTESUFORAVEN es la Asociación de Peritos, Técnicos
-                Superiores Forestales y Ambientales y Afines de Venezuela: la
-                organización gremial fundada en 1958 en Maracay para agrupar a
+                APERTESUFORAVEN es una organización gremial fundada en 1958 en Maracay para agrupar a
                 los peritos forestales del país y que, desde 1986, integra
                 también a los técnicos superiores forestales y ambientales.
               </p>
@@ -156,11 +154,14 @@ export default function NosotrosPage() {
 
             {/* CTA */}
             <div data-revelar className="mt-16 flex flex-wrap items-center gap-4 border-t border-rule pt-8">
+              <p className="w-full text-forest-950">
+                <strong>Archivo parcial de presidentes.</strong>{" "}{avisoPresidentes}
+              </p>
               <Link
                 href="/presidentes"
                 className="inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
               >
-                Conocer a los presidentes
+                Ver la galería de presidentes
               </Link>
               <Link
                 href="/directorio"

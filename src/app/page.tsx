@@ -1,3 +1,4 @@
+import { nombreAsociacion, objetivoGremial, avisoPresidentes } from "@/lib/asociacion";
 import Image from "next/image";
 import Link from "next/link";
 import { PortadaMovimiento } from "@/components/portada-movimiento";
@@ -67,7 +68,7 @@ export default function Home() {
       <CabeceraPaisajes fotos={paisajes.map(({ src, posicion }) => ({ src, posicion }))}>
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:pt-24 sm:pb-16 lg:pt-32">
           <p className="aparecer max-w-lg text-[0.9375rem] text-white/90">
-            Asociación de Peritos y Técnicos Superiores Forestales de Venezuela
+            {nombreAsociacion}
           </p>
           <h1
             className="aparecer mt-5 max-w-[51rem] text-balance text-[clamp(2.25rem,5.7vw,4.65rem)] text-white"
@@ -132,8 +133,7 @@ export default function Home() {
                 agrupar y agremiar a los peritos forestales egresados de la
                 Escuela de Capacitación Forestal, institución fundada en 1946 y
                 adscrita desde 1953 a la Universidad de Los Andes, en Mérida,
-                Venezuela. Su objetivo fundamental ha sido velar por el bienestar
-                laboral y superación profesional de sus miembros.
+                Venezuela.
               </p>
               <p data-revelar className="font-prose prose-measure mt-5 text-[17px] leading-relaxed text-foreground/75">
                 En 1986, la Asociación se transformó para integrar también a los
@@ -141,8 +141,7 @@ export default function Home() {
                 de la evolución de la Escuela de Capacitación Forestal en Escuela
                 Técnica Superior Forestal de la Facultad de Ciencias Forestales y
                 Ambientales de la Universidad de Los Andes. Desde entonces pasó a
-                denominarse Asociación de Peritos, Técnicos Superiores Forestales
-                y Ambientales y Afines de Venezuela, conocida por sus siglas{" "}
+                denominarse {nombreAsociacion}, conocida por sus siglas{" "}
                 <strong className="font-semibold text-forest-950">APERTESUFORAVEN</strong>.
               </p>
             </div>
@@ -213,20 +212,20 @@ export default function Home() {
           </figure>
           <div data-revelar className="lg:col-span-7">
             <p className="text-sm font-semibold text-gold-600">La presidencia hoy</p>
-            <h2 className="mt-3 max-w-xl text-4xl text-forest-950 sm:text-5xl">
-              Al mando del gremio: Juan B. Ramírez
+            <h2 className="mt-3 max-w-xl text-[clamp(1.5rem,7vw,3rem)] text-forest-950">
+              Juan B. Ramírez, presidente de APERTESUFORAVEN
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Nacido en Queniquea, estado Táchira, encabeza la decimotercera
-              presidencia de APERTESUFORAVEN y continúa la labor iniciada por
-              Régulo Paulo Guevara en 1958: velar por el bienestar laboral y la
-              superación profesional de cada miembro del gremio.
+              {objetivoGremial}
+            </p>
+            <p className="mt-5 max-w-xl leading-relaxed text-forest-950">
+              <strong>El archivo de presidentes está incompleto.</strong>{" "}{avisoPresidentes}
             </p>
             <Link
               href="/presidentes"
               className="mt-8 inline-flex items-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
             >
-              Conocer los otros presidentes <span aria-hidden="true">→</span>
+              Ver la galería de presidentes <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

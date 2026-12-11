@@ -57,6 +57,9 @@ export function AprobarSolicitud({ solicitud }: { solicitud: FilaSolicitud }) {
         {solicitud.cedula} · {solicitud.correo} · {solicitud.telefono} · Recibida el{" "}
         {new Intl.DateTimeFormat("es-VE", { dateStyle: "medium", timeZone: "America/Caracas" }).format(new Date(solicitud.creado_en))}
       </p>
+      {solicitud.perfil.nombrePromocion && (
+        <p className="mt-1 wrap-anywhere text-sm">Nombre de la promoción: {solicitud.perfil.nombrePromocion}</p>
+      )}
       {academico && <p className="mt-1 text-xs text-forest-900/70">Perfil académico: {academico.slice(0, 140)}</p>}
       <form action={accionAprobar} className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
         <input type="hidden" name="solicitudId" value={solicitud.id} />

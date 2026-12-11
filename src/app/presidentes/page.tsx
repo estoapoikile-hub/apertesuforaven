@@ -1,3 +1,4 @@
+import { nombreAsociacion, objetivoGremial, avisoPresidentes } from "@/lib/asociacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { presidentes } from "@/lib/presidentes";
@@ -6,7 +7,7 @@ import { CarruselPresidentes } from "./carrusel";
 export const metadata: Metadata = {
   title: "Presidentes del gremio | APERTESUFORAVEN",
   description:
-    "Una mirada histórica al gremio forestal de Venezuela: los presidentes que han dirigido la asociación desde su fundación en 1958 hasta hoy.",
+    `Archivo parcial de presidentes de APERTESUFORAVEN. ${avisoPresidentes}`,
 };
 
 const hitos = [
@@ -45,15 +46,17 @@ export default function PresidentesPage() {
           <p className="aparecer text-sm font-semibold text-gold-500">
             Una mirada histórica al gremio forestal de Venezuela
           </p>
-          <h1 className="aparecer mt-4 max-w-3xl text-balance text-[clamp(1.75rem,9vw,4.5rem)]">
+          <h1 className="aparecer mt-4 max-w-3xl text-balance text-[clamp(1.625rem,8.5vw,4.5rem)]">
             Presidentes de APERTESUFORAVEN
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-forest-100/85">
-            Desde la fundación de la Asociación de Peritos Forestales de
-            Venezuela en Maracay, en 1958, trece presidentes han conducido los
-            destinos del gremio, hoy conocido como APERTESUFORAVEN: la
-            Asociación de Peritos, Técnicos Superiores Forestales y Ambientales
-            y Afines de Venezuela.
+            Desde su fundación en Maracay en 1958, el gremio ha contado con
+            el liderazgo de varias generaciones de profesionales. Hoy lleva el
+            nombre de {nombreAsociacion}.
+          </p>
+          <p className="mt-6 max-w-2xl border-l-4 border-gold-500 pl-4 leading-relaxed">
+            <strong className="mb-1 block text-gold-500">Esta galería reúne solo a una parte de los presidentes.</strong>
+            {avisoPresidentes}
           </p>
         </div>
       </section>
@@ -61,14 +64,13 @@ export default function PresidentesPage() {
       {/* Carrusel */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-3xl text-forest-950 sm:text-4xl">
-          Trece presidencias, un mismo objetivo
+          Un compromiso con el gremio y los ecosistemas de Venezuela
         </h2>
         <p className="prose-measure mt-4 text-lg text-muted">
-          Su objetivo fundamental ha sido velar por el bienestar laboral y la
-          superación profesional de sus miembros. Recorre la galería de quienes
-          la han dirigido.
+          {objetivoGremial}
         </p>
         <div className="mt-10">
+          <p className="mb-4 font-semibold text-forest-800">Archivo parcial de presidentes · En actualización permanente</p>
           <CarruselPresidentes presidentes={presidentes} />
         </div>
       </section>

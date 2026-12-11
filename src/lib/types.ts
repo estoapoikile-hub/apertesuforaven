@@ -17,6 +17,7 @@ export type PerfilSocio = {
   edad?: number;
   ubicacion?: string;
   graduacion?: number;
+  nombrePromocion?: string;
   academico?: string;
   profesional?: string;
   cursos?: string;
