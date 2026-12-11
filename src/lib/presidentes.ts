@@ -17,7 +17,7 @@ export const presidentes: Presidente[] = [
   { slug: "hernandez-jose-aparicio", nombre: "José Aparicio Hernández", lugar: "San Juan, estado Mérida" },
   { slug: "moran-enrique", nombre: "Enrique Morán", lugar: "Pueblo Nuevo, estado Mérida" },
   { slug: "marante-rafael", nombre: "Rafael Marante", lugar: "Valencia, estado Carabobo" },
-  { slug: "fernandez-jose", nombre: "José Fernández C.", lugar: "Chabasquén, estado Portuguesa" },
+  { slug: "fernandez-jose", nombre: "Jose Fernande Carmona", lugar: "Chabasquén, estado Portuguesa" },
   { slug: "chirinos-edgar", nombre: "Edgar José Chirinos", lugar: "Cocorote, estado Yaracuy" },
   { slug: "mosquera-yvan", nombre: "Yvan A. Mosquera", lugar: "Carora, estado Lara" },
   { slug: "ramirez-juan", nombre: "Juan B. Ramírez", lugar: "Queniquea, estado Táchira", actual: true },
