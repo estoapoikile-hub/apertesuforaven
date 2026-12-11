@@ -78,11 +78,23 @@ export default function Home() {
             className="aparecer mt-5 max-w-[51rem] text-balance text-[clamp(2.25rem,5.7vw,4.65rem)] text-white"
             style={{ animationDelay: "0.1s" }}
           >
-            Los técnicos que miden, cuidan y defienden el bosque venezolano
+            Sacrificio, pujanza y virtud
           </h1>
           <p
-            className="aparecer mt-7 max-w-xl text-lg leading-relaxed text-white/95"
-            style={{ animationDelay: "0.2s" }}
+            className="aparecer mt-5 max-w-xl font-display text-xl text-gold-200 sm:text-2xl"
+            style={{ animationDelay: "0.18s" }}
+          >
+            Pioneros de la conservación en Venezuela
+          </p>
+          <p
+            className="aparecer mt-6 max-w-xl text-lg leading-relaxed text-white/95"
+            style={{ animationDelay: "0.24s" }}
+          >
+            Los técnicos que miden, cuidan y defienden el bosque venezolano.
+          </p>
+          <p
+            className="aparecer mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-white/80"
+            style={{ animationDelay: "0.3s" }}
           >
             Somos el gremio de los egresados de la escuela forestal de Mérida,
             fundada por decreto de Rómulo Gallegos en&nbsp;1948.
