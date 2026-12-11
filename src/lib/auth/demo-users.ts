@@ -1,9 +1,6 @@
 import type { Rol, Seccional } from "@/lib/types";
 
-/**
- * Cuentas de prueba para visualizar cada nivel de acceso.
- * Son datos de demostración: se reemplazarán por Supabase Auth.
- */
+/** Cuentas de demostración que alimentan expedientes de ejemplo. Se eliminan al migrar los paneles. */
 export type DemoUser = {
   id: string;
   email: string;
@@ -12,7 +9,6 @@ export type DemoUser = {
   nombre: string;
   cargo: string;
   iniciales: string;
-  /** Título profesional que se muestra en el carné. */
   titulo?: string;
   seccional?: Seccional;
   socioId?: string;
@@ -51,61 +47,3 @@ export const demoUsers: DemoUser[] = [
     socioId: "S0002",
   },
 ];
-
-export const rolInfo: Record<
-  Rol,
-  { titulo: string; corto: string; home: string; puede: string[]; noPuede: string[] }
-> = {
-  super_admin: {
-    titulo: "Super administrador",
-    corto: "Dirección Nacional",
-    home: "/panel/admin",
-    puede: [
-      "Ver y gestionar los socios de todas las seccionales",
-      "Aprobar o rechazar solicitudes de ingreso",
-      "Crear seccionales y asignar sus directivas",
-      "Publicar comunicados oficiales para todo el gremio",
-      "Ver reportes nacionales de solvencia y cobros",
-    ],
-    noPuede: [],
-  },
-  seccional: {
-    titulo: "Seccional",
-    corto: "Directiva regional",
-    home: "/panel/seccional",
-    puede: [
-      "Ver y gestionar solo a los socios de su seccional",
-      "Registrar pagos de cuotas y emitir solvencias",
-      "Convocar asambleas y subir actas",
-      "Proponer nuevos socios a la Dirección Nacional",
-    ],
-    noPuede: [
-      "Ver socios de otras seccionales",
-      "Aprobar ingresos ni publicar comunicados nacionales",
-    ],
-  },
-  socio: {
-    titulo: "Socio",
-    corto: "Miembro del gremio",
-    home: "/panel/socio",
-    puede: [
-      "Ver y descargar su carné digital",
-      "Consultar su solvencia e historial de cuotas",
-      "Ver oportunidades laborales y eventos",
-      "Actualizar sus datos de contacto",
-    ],
-    noPuede: [
-      "Ver datos privados de otros socios",
-      "Acceder a la gestión de la seccional o del gremio",
-    ],
-  },
-};
-
-export function findDemoUserById(id: string) {
-  return demoUsers.find((u) => u.id === id);
-}
-
-export function findDemoUserByLogin(login: string) {
-  const l = login.trim().toLowerCase();
-  return demoUsers.find((u) => u.email === l);
-}

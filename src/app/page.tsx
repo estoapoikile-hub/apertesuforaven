@@ -5,7 +5,7 @@ import { CabeceraPaisajes } from "@/components/cabecera-paisajes";
 import { ListaEntradas } from "@/components/lista-entradas";
 import { AvisoRecenso } from "@/components/aviso-recenso";
 import { paisajes } from "@/lib/paisajes";
-import { rolInfo } from "@/lib/auth/demo-users";
+import { rolInfo } from "@/lib/auth/roles";
 
 const timeline = [
   {

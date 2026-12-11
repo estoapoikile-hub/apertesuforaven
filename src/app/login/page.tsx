@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
 import { CurvasDeNivel } from "@/components/curvas-de-nivel";
 import { Marca } from "@/components/marca";
-import { demoUsers, rolInfo } from "@/lib/auth/demo-users";
-import { LoginForm, type CuentaDemo } from "./login-form";
+import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
   title: "Entrar | APERTESUFORAVEN",
 };
 
 export default function LoginPage() {
-  const cuentas: CuentaDemo[] = demoUsers.map((u) => ({
-    email: u.email,
-    password: u.password,
-    nombre: u.nombre,
-    cargo: u.cargo,
-    iniciales: u.iniciales,
-    rol: rolInfo[u.rol].titulo,
-    resumen: rolInfo[u.rol].puede[0],
-  }));
-
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 lg:py-16">
       <div className="grid overflow-hidden rounded-xl border border-rule bg-paper lg:grid-cols-12">
@@ -42,7 +31,7 @@ export default function LoginPage() {
 
         {/* Columna formulario */}
         <div className="flex min-w-0 flex-col justify-center px-6 py-10 sm:px-12 lg:col-span-7 lg:px-16">
-          <LoginForm cuentas={cuentas} />
+          <LoginForm />
         </div>
       </div>
     </section>

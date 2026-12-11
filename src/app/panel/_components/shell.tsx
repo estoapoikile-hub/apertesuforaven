@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { logout } from "@/app/login/actions";
-import { rolInfo, type DemoUser } from "@/lib/auth/demo-users";
+import { rolInfo, type UsuarioSesion } from "@/lib/auth/roles";
 
 const tono = {
   super_admin: "bg-gold-500 text-forest-950",
@@ -15,7 +15,7 @@ export function PanelShell({
   subtitulo,
   children,
 }: {
-  user: DemoUser;
+  user: UsuarioSesion;
   titulo: string;
   subtitulo: string;
   children: ReactNode;
@@ -61,15 +61,15 @@ export function PanelShell({
         </div>
       </section>
 
-      {/* Aviso de demo */}
+      {/* Barra de contexto */}
       <div className="border-b border-rule bg-sand/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-forest-900/80">
           <p>
-            <span className="font-semibold text-forest-950">Modo demostración.</span>{" "}
-            Los datos son de prueba y los cambios no se guardan.
+            <span className="font-semibold text-forest-950">Panel privado.</span>{" "}
+            Los cambios que registres aquí quedan guardados en la base de la asociación.
           </p>
           <Link href="/login" className="font-semibold text-forest-800 underline-offset-4 hover:underline">
-            Probar con otra cuenta
+            Entrar con otra cuenta
           </Link>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function PanelShell({
 }
 
 /** Caja con lo que el rol puede y no puede hacer. */
-export function PermisosRol({ user }: { user: DemoUser }) {
+export function PermisosRol({ user }: { user: UsuarioSesion }) {
   const info = rolInfo[user.rol];
   return (
     <aside data-revelar className="rounded-lg border border-rule bg-paper p-6">

@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import type { Rol } from "@/lib/types";
-import { findDemoUserById, rolInfo, type DemoUser } from "./demo-users";
+import { servicio } from "@/lib/supabase/servicio";
+import { rolInfo, type UsuarioSesion } from "./roles";
 
 export const SESSION_COOKIE = "apf_session";
 const MAX_AGE = 60 * 60 * 8; // 8 horas
@@ -57,17 +58,34 @@ export async function deleteSession() {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
-export async function getCurrentUser(): Promise<DemoUser | null> {
+export async function getCurrentUser(): Promise<UsuarioSesion | null> {
   await connection();
   const payload = decode((await cookies()).get(SESSION_COOKIE)?.value);
   if (!payload) return null;
-  return findDemoUserById(payload.uid) ?? null;
+  const { data, error } = await servicio()
+    .from("usuarios")
+    .select("id, correo, rol, nombre, cargo, iniciales, seccional, socio_id")
+    .eq("id", payload.uid)
+    .eq("activo", true)
+    .maybeSingle();
+  if (error || !data) return null;
+  return {
+    id: data.id,
+    correo: data.correo,
+    rol: data.rol,
+    nombre: data.nombre,
+    cargo: data.cargo,
+    iniciales: data.iniciales,
+    seccional: data.seccional,
+    socioId: data.socio_id,
+  };
 }
 
-/** Exige sesión y un rol concreto; si no, redirige. */
-export async function requireRole(rol: Rol): Promise<DemoUser> {
+/** Exige sesión y uno de los roles indicados; si no, redirige al panel que corresponda. */
+export async function requireRole(roles: Rol | Rol[]): Promise<UsuarioSesion> {
+  const permitidos = Array.isArray(roles) ? roles : [roles];
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  if (user.rol !== rol) redirect(rolInfo[user.rol].home);
+  if (!permitidos.includes(user.rol)) redirect(rolInfo[user.rol].home);
   return user;
 }

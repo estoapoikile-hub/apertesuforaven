@@ -1,9 +1,10 @@
 import "server-only";
 
-import { demoUsers, type DemoUser } from "./auth/demo-users";
+import { demoUsers } from "./auth/demo-users";
+import type { Rol, Seccional } from "./types";
 import { solicitudesIngreso } from "./mock-panel";
 import { perfilForestal, sociosMock } from "./mock-socios";
-import type { Seccional, Socio } from "./types";
+import type { Socio } from "./types";
 
 type Identidad = Pick<Socio, "id" | "nombre" | "apellido" | "seccional" | "promocion">;
 
@@ -69,7 +70,9 @@ export function buscarSocioPorCedula(valor: string) {
   return miembros.find(s => s.cedula.replace("-", "") === cedula)?.id ?? null;
 }
 
-export function expedienteAutorizado(user: DemoUser, id: string) {
+type AccesoExpediente = { id: string; rol: Rol; seccional?: Seccional | null; socioId?: string | null };
+
+export function expedienteAutorizado(user: AccesoExpediente, id: string) {
   const s = expedientes.find(f => f.id === id);
   if (!s) return null;
   if (user.rol === "super_admin" || s.id === user.id || (user.rol === "socio" && s.id === user.socioId)

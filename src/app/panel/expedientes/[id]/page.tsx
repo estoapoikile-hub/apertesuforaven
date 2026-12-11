@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { PerfilProfesional } from "@/components/perfil-profesional";
 import { getCurrentUser } from "@/lib/auth/session";
-import { rolInfo } from "@/lib/auth/demo-users";
+import { rolInfo } from "@/lib/auth/roles";
 import { expedienteAutorizado } from "@/lib/mock-expedientes";
 import { PanelShell, PanelSkeleton } from "../../_components/shell";
 

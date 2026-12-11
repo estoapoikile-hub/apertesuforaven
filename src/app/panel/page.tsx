@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { rolInfo } from "@/lib/auth/demo-users";
+import { rolInfo } from "@/lib/auth/roles";
 import { getCurrentUser } from "@/lib/auth/session";
 import { PanelSkeleton } from "./_components/shell";
 

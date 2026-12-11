@@ -84,7 +84,7 @@ async function SocioPanel() {
             <div className="relative mt-8 flex items-end justify-between gap-6">
               <div className="min-w-0">
                 <p className="font-display text-3xl leading-tight sm:text-[2.1rem]">{user.nombre}</p>
-                <p className="mt-1 text-sm text-forest-100/75">{user.titulo}</p>
+                <p className="mt-1 text-sm text-forest-100/75">{user.cargo ?? "Socio de APERTESUFORAVEN"}</p>
 
                 <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
                   {[

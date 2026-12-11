@@ -3,31 +3,12 @@
 import { useActionState, useState } from "react";
 import { login, type LoginState } from "./actions";
 
-export type CuentaDemo = {
-  email: string;
-  password: string;
-  nombre: string;
-  cargo: string;
-  iniciales: string;
-  rol: string;
-  resumen: string;
-};
-
 const input =
   "mt-2 w-full rounded-md border border-rule bg-background px-3.5 py-3 text-[15px] text-forest-950 outline-none transition placeholder:text-muted/60 focus:border-forest-700 focus:bg-paper focus:ring-4 focus:ring-forest-200/60";
 
-export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
+export function LoginForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, undefined);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [verClave, setVerClave] = useState(false);
-  const [elegida, setElegida] = useState<string | null>(null);
-
-  function usarCuenta(c: CuentaDemo) {
-    setEmail(c.email);
-    setPassword(c.password);
-    setElegida(c.email);
-  }
 
   return (
     <div>
@@ -35,7 +16,7 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
         Entra a tu panel
       </h1>
       <p className="mt-3 max-w-md text-forest-900/70">
-        Usa tu correo y tu contraseña de socio.
+        Usa el correo y la contraseña que te entregó la asociación.
       </p>
 
       <form action={action} className="mt-9 max-w-md">
@@ -48,11 +29,6 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
           type="email"
           autoComplete="email"
           required
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            setElegida(null);
-          }}
           placeholder="tu@correo.com"
           className={input}
         />
@@ -75,11 +51,6 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
           type={verClave ? "text" : "password"}
           autoComplete="current-password"
           required
-          value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            setElegida(null);
-          }}
           placeholder="••••••••"
           className={input}
         />
@@ -112,63 +83,13 @@ export function LoginForm({ cuentas }: { cuentas: CuentaDemo[] }) {
         </button>
       </form>
 
-      {/* Cuentas de prueba */}
-      <div className="mt-12 max-w-xl">
-        <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-rule" />
-          <p className="text-sm font-semibold text-forest-800">
-            Cuentas de prueba
-          </p>
-          <span className="h-px flex-1 bg-rule" />
-        </div>
-        <p className="mt-3 text-center text-sm text-muted">
-          Toca una cuenta para rellenar el formulario y pulsa «Entrar».
-        </p>
-
-        <ul data-secuencia className="mt-5 space-y-2.5">
-          {cuentas.map((c) => {
-            const activa = elegida === c.email;
-            return (
-              <li key={c.email}>
-                <button
-                  type="button"
-                  onClick={() => usarCuenta(c)}
-                  aria-pressed={activa}
-                  className={`accion-tactil group flex w-full items-center gap-4 rounded-lg border px-4 py-3.5 text-left transition ${
-                    activa
-                      ? "border-forest-700 bg-forest-100/60 ring-1 ring-forest-700"
-                      : "border-rule bg-paper hover:border-forest-500 hover:bg-forest-100/30"
-                  }`}
-                >
-                  <span
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold transition ${
-                      activa ? "bg-forest-800 text-gold-200" : "bg-sand text-forest-800"
-                    }`}
-                  >
-                    {c.iniciales}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-display text-lg text-forest-950">{c.rol}</span>
-                      <span className="text-xs text-muted">{c.nombre}</span>
-                    </span>
-                    <span className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-muted">
-                      <span className="truncate">{c.email}</span>
-                      <span className="font-semibold text-forest-800">{c.password}</span>
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden
-                    className={`inline-grid w-4 shrink-0 place-items-center text-sm font-semibold text-forest-800 motion-safe:transition-[opacity,transform] motion-safe:duration-150 ${activa ? "opacity-100" : "opacity-0 motion-safe:scale-90"}`}
-                  >
-                    ✓
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <p className="mt-10 max-w-md text-sm text-muted">
+        Si no tienes acceso o perdiste tu contraseña, solicítala a la Secretaría
+        de tu seccional o escribe a{" "}
+        <a href="mailto:contacto@apertesuforaven.com" className="font-semibold text-forest-800 underline-offset-4 hover:underline">
+          contacto@apertesuforaven.com
+        </a>.
+      </p>
     </div>
   );
 }
