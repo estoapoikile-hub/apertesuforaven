@@ -28,7 +28,7 @@ export async function aprobarIngreso(_prev: AccionEstado, formData: FormData): P
   const id = texto(formData, "solicitudId", 40);
   const seccional = seccionalValida(texto(formData, "seccional", 40));
   const monto = numero(texto(formData, "monto", 20));
-  if (!id || !seccional || monto <= 0) return { mensaje: "Revisa la seccional y el importe aprobado." };
+  if (!id || !seccional || monto < 0) return { mensaje: "Revisa la seccional y el importe aprobado." };
   try {
     const resultado = await aprobarSolicitud({
       id,
@@ -125,9 +125,11 @@ export async function nuevoComunicado(_prev: AccionEstado, formData: FormData): 
   if (!titulo || !cuerpo) return { mensaje: "Escribe el título y el cuerpo del comunicado." };
   if (alcance === "seccional" && !seccional) return { mensaje: "Indica a qué seccional va dirigido." };
   try {
-    await publicarComunicado({ titulo, cuerpo, alcance, seccional, creadoPor: user.id });
+    const id = texto(formData, "id", 40);
+    await publicarComunicado({ id, titulo, cuerpo, alcance, seccional, creadoPor: user.id });
     revalidatePath("/panel/admin");
-    return { ok: true, mensaje: "Comunicado publicado." };
+    revalidatePath("/panel/seccional");
+    return { ok: true, mensaje: id ? "Comunicado actualizado." : "Comunicado publicado." };
   } catch (error) {
     return { mensaje: error instanceof Error ? error.message : "No se pudo publicar el comunicado." };
   }

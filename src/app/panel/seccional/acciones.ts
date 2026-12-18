@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/session";
+import { cotizarPago } from "@/lib/registro/pago";
 import { registrarPago } from "@/lib/datos/cuotas";
 import { obtenerSocio } from "@/lib/datos/socios";
 
@@ -21,6 +22,8 @@ export async function registrarPagoCuota(_prev: PagoEstado, formData: FormData):
     if (user.rol === "seccional" && socio.seccional !== user.seccional) {
       return { mensaje: "Ese socio no pertenece a tu seccional." };
     }
+    const cuota = await cotizarPago(2).catch(() => null);
+    if (!cuota || cuota.monto !== monto) return { mensaje: "Actualiza la página para verificar la tasa del BCV del día." };
     await registrarPago({ socioId, mes, montoBs: monto, registradoPor: user.id });
     revalidatePath("/panel/seccional");
     revalidatePath("/panel/admin/contabilidad");

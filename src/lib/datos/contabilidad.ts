@@ -26,7 +26,7 @@ export async function ingresosPorSeccional(opciones: { anio?: number } = {}): Pr
       .select("monto_bs, socios!inner(seccional)")
       .eq("tipo", "nuevo-ingreso")
       .eq("estado_pago", "aprobado")
-      .not("monto_bs", "is", null),
+      .gt("monto_bs", 0),
   ]);
 
   const porSeccional = new Map<Seccional, ResumenIngresos>();

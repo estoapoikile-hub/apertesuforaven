@@ -10,7 +10,7 @@ const calendario = new Intl.DateTimeFormat("sv-SE", {
 // El corte diario del proveedor usa el calendario de Caracas y distingue la fecha valor.
 const fuente = "https://bcv.today/api/v1/rate.json";
 
-export async function cotizarPago() {
+export async function cotizarPago(dolares: 2 | 5 = 5) {
   const respuesta = await fetch(fuente, {
     cache: "no-store",
     signal: AbortSignal.timeout(7000),
@@ -28,10 +28,10 @@ export async function cotizarPago() {
     !/^\d{1,10}(?:\.\d{1,12})?$/.test(String(datos.USD))
   ) throw new Error("Tasa sin vigencia confirmada");
 
-  // Cinco dólares expresados en céntimos de bolívar con un único redondeo decimal.
+  // Dólares expresados en céntimos de bolívar con un único redondeo decimal.
   const [entero, decimales = ""] = String(datos.USD).split(".");
   const escala = BigInt(10) ** BigInt(decimales.length);
-  const centimos = (BigInt(entero + decimales) * BigInt(500) + escala / BigInt(2)) / escala;
+  const centimos = (BigInt(entero + decimales) * BigInt(dolares * 100) + escala / BigInt(2)) / escala;
   return { fecha, fechaValor: datos.effective_date as string, tasa: datos.USD as number, monto: Number(centimos) / 100 };
 }
 

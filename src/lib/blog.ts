@@ -109,7 +109,7 @@ export const entradas: EntradaBlog[] = [
         titulo: "Aclara tu disponibilidad y conserva la referencia",
         parrafos: [
           "La ficha distingue tu situación laboral, la posibilidad de empezar a trabajar de inmediato y la prestación de asesorías. Puedes tener un empleo y ofrecer consultorías puntuales. Responde cada pregunta según tus condiciones actuales.",
-          "Al guardar la ficha recibirás una referencia. Consérvala para consultar el trámite. Si marcaste «Re censo», no hay pago pendiente. Para el nuevo ingreso, el aporte equivale a USD 5 en bolívares a la tasa del BCV del día: cuando la página muestre el importe y los datos de Pago Móvil, podrás hacer la transferencia desde tu banco. Después, usa el botón de WhatsApp y adjunta el comprobante para que tesorería lo revise.",
+          "Al guardar la ficha recibirás una referencia. Consérvala para consultar el trámite. Por ahora, tanto el nuevo ingreso como el recenso son gratuitos. No necesitas enviar un comprobante.",
         ],
       },
     ],

@@ -1,3 +1,5 @@
+export const telefonosContacto = ["0414 3905690", "0412 5440196", "0414 1181256"];
+
 export const nombreAsociacion =
   "Asociación de Peritos y Técnicos Superiores Universitarios Forestales, Ambientales y Afines de Venezuela";
 

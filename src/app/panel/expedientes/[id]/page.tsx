@@ -1,3 +1,4 @@
+import { Editor } from "../../_components/editor";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -33,7 +34,9 @@ async function Ficha({ params }: Propiedades) {
     titulo={`${socio.nombre} ${socio.apellido}`}
     subtitulo={`Expediente profesional · ${socio.numero_socio} · Seccional ${socio.seccional}`}
   >
-    <Link href={rolInfo[user.rol].home} className="font-semibold text-forest-800 hover:underline">‹ Volver a mi panel</Link>
+    <Link href={user.rol === "super_admin" ? "/panel/admin/socios" : rolInfo[user.rol].home} className="font-semibold text-forest-800 hover:underline">‹ Volver</Link>
+    {socio.activo && (user.rol === "super_admin" || user.socioId === socio.id) &&
+      <Editor key={socio.id} socio={socio} admin={user.rol === "super_admin"} />}
     <article className="mt-5 rounded-xl border border-rule bg-paper p-5 sm:p-8">
       <h2 className="text-2xl text-forest-950">Identificación y datos de contacto</h2>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

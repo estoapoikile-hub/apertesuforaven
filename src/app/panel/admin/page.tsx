@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
 import { conteoSocios } from "@/lib/datos/socios";
@@ -36,33 +36,27 @@ async function AdminPanel() {
     <PanelShell
       user={user}
       titulo="Panel de la Dirección Nacional"
-      subtitulo="Operación real del gremio: socios, solicitudes con su pago, contabilidad y comunicados."
+      subtitulo="Revisa las solicitudes de ingreso y comparte avisos con los socios."
     >
       <Kpis
         items={[
           { k: socios.toString(), v: "Socios activos en el país" },
-          { k: pendientes.length.toString(), v: "Solicitudes por revisar", nota: "Nuevos ingresos con pago pendiente de aprobar" },
+          { k: pendientes.length.toString(), v: "Solicitudes por revisar", nota: "Nuevos ingresos por revisar" },
           { k: `Bs. ${bolivares.format(nacional.totalBs)}`, v: `Ingresos ${anio}`, nota: `${nacional.pagosCuotas} cuotas y ${nacional.ingresosAprobados} ingresos aprobados` },
           { k: "10", v: "Seccionales" },
         ]}
       />
 
-      <nav className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-        <Link href="/panel/admin/socios" className="text-forest-800 underline underline-offset-2">Socios y altas</Link>
-        <Link href="/panel/admin/seccionales" className="text-forest-800 underline underline-offset-2">Presidencias seccionales</Link>
-        <Link href="/panel/admin/contabilidad" className="text-forest-800 underline underline-offset-2">Contabilidad</Link>
-      </nav>
-
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        <div className="min-w-0 space-y-8 lg:col-span-2">
+        <div id="solicitudes" className="min-w-0 scroll-mt-24 space-y-8 lg:col-span-2">
           <Bloque
-            titulo="Solicitudes de ingreso con pago pendiente"
+            titulo="Solicitudes de ingreso pendientes"
             accion={<span className="text-xs text-muted">{pendientes.length} por revisar</span>}
           >
             {pendientes.length === 0 ? (
               <p className="px-6 py-6 text-sm text-muted">
                 No hay solicitudes pendientes. Las que lleguen desde el formulario público
-                («Censo gremial», sin marcar Re censo) aparecerán aquí con su referencia y pago por aprobar.
+                («Censo gremial», sin marcar Re censo) aparecerán aquí con su referencia.
               </p>
             ) : (
               <ul className="divide-y divide-rule">
@@ -71,9 +65,9 @@ async function AdminPanel() {
             )}
           </Bloque>
 
-          <Bloque titulo="Publicar comunicado">
+          <div id="comunicados" className="scroll-mt-24"><Bloque titulo="Publicar comunicado">
             <ComunicadoForm />
-          </Bloque>
+          </Bloque></div>
         </div>
 
         <div className="space-y-8">
@@ -91,6 +85,10 @@ async function AdminPanel() {
                     </p>
                     <p className="mt-1 font-semibold leading-snug text-forest-900">{c.titulo}</p>
                     <p className="mt-1 line-clamp-3 text-sm text-forest-900/70">{c.cuerpo}</p>
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-sm font-semibold text-forest-800">Editar comunicado</summary>
+                      <ComunicadoForm comunicado={c} />
+                    </details>
                   </li>
                 ))}
               </ul>

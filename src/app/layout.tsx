@@ -1,4 +1,4 @@
-import { nombreAsociacion } from "@/lib/asociacion";
+import { nombreAsociacion, telefonosContacto } from "@/lib/asociacion";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
@@ -88,6 +88,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       contacto@apertesuforaven.com
                     </a>
                   </li>
+                  {telefonosContacto.map((telefono) => (
+                    <li key={telefono}>
+                      <a href={`tel:+58${telefono.slice(1).replace(" ", "")}`} className="inline-block py-1 hover:text-white hover:underline">{telefono}</a>
+                    </li>
+                  ))}
                   <li>ETSUFOR, Universidad de Los Andes</li>
                   <li>Chorros de Milla, Mérida</li>
                 </ul>

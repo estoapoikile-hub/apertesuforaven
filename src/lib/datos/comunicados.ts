@@ -4,19 +4,26 @@ import { servicio } from "@/lib/supabase/servicio";
 import type { FilaComunicado } from "./tipos";
 
 export async function publicarComunicado(datos: {
+  id?: string;
   titulo: string;
   cuerpo: string;
   alcance: "nacional" | "seccional";
   seccional?: Seccional | null;
   creadoPor: string;
 }) {
-  const { error } = await servicio().from("comunicados").insert({
+  const campos = {
     titulo: datos.titulo.trim(),
     cuerpo: datos.cuerpo.trim(),
     alcance: datos.alcance,
     seccional: datos.alcance === "seccional" ? datos.seccional ?? null : null,
-    creado_por: datos.creadoPor,
-  });
+  };
+  const tabla = servicio().from("comunicados");
+  if (datos.id) {
+    const {error} = await tabla.update(campos).eq("id", datos.id).select("id").single();
+    if (error) throw new Error("No se pudo actualizar el comunicado.");
+    return;
+  }
+  const {error} = await tabla.insert({...campos, creado_por:datos.creadoPor});
   if (error) throw new Error("No se pudo publicar el comunicado.");
 }
 

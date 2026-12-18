@@ -80,7 +80,7 @@ export function Formulario({ recibido }: { recibido: (recibo: Recibo) => void })
         setError(respuesta?.error || "No pudimos guardar tu solicitud. Tus datos siguen en el formulario. Vuelve a intentarlo.");
         return;
       }
-      recibido({ referencia: respuesta.referencia, tipo: tramite, requierePago: tramite === "nuevo-ingreso" });
+      recibido({ referencia: respuesta.referencia, tipo: tramite, requierePago: false });
     } catch {
       setError("Revisa tu conexión y vuelve a enviar el formulario. Tus datos siguen aquí.");
     } finally {
@@ -99,7 +99,7 @@ export function Formulario({ recibido }: { recibido: (recibo: Recibo) => void })
           </label>
           <p className="registro-recenso-ayuda">{recenso
             ? "Vas a actualizar tu ficha de socio existente. Este censo no requiere pago."
-            : "Sin marcar, la ficha se toma como solicitud de nuevo ingreso: al guardar te mostramos los datos del Pago Móvil (USD 5)."}</p>
+            : "Deja la casilla sin marcar para solicitar tu ingreso gratuito."}</p>
         </div>
         <Grupo titulo="Identificación y contacto">
           <Campo name="nombre" etiqueta="Nombres y apellidos" autoComplete="name" maxLength={160} />
@@ -144,9 +144,9 @@ export function Formulario({ recibido }: { recibido: (recibo: Recibo) => void })
         </Grupo>
         <p className="registro-nota">{recenso
           ? "La asociación usará estos datos y la copia de tu título para actualizar tu ficha de socio. No requiere pago."
-          : "La asociación usará estos datos y la copia de tu título para revisar tu solicitud. El siguiente paso es el Pago Móvil por el equivalente a USD 5."}</p>
+          : "La asociación usará estos datos y la copia de tu título para revisar tu solicitud."}</p>
         {error && <p className="registro-error" role="alert">{error}</p>}
-        <button className="registro-accion" type="submit">{enviando ? "Guardando solicitud…" : recenso ? "Guardar censo" : "Guardar y continuar al pago"}</button>
+        <button className="registro-accion" type="submit">{enviando ? "Guardando solicitud…" : recenso ? "Guardar censo" : "Enviar solicitud"}</button>
       </fieldset>
     </form>
   );

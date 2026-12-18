@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
-import { matrizCuotas, CUOTA_MENSUAL_BS } from "@/lib/datos/cuotas";
+import { cotizarPago } from "@/lib/registro/pago";
+import { matrizCuotas } from "@/lib/datos/cuotas";
 import { cuotasPorMes, ingresosPorSeccional } from "@/lib/datos/contabilidad";
 import { listarComunicados } from "@/lib/datos/comunicados";
 import { anioActual, MESES } from "@/lib/datos/tipos";
-import { actasSeccional, convocatoriasSeccional } from "@/lib/contenido";
+import { Publicaciones } from "../_components/publicaciones";
+import { leerContenido } from "@/lib/datos/contenido-panel";
 import { Bloque, Kpis, PanelShell, PanelSkeleton, PermisosRol } from "../_components/shell";
 import { RegistrarPago } from "../_components/formularios";
 
@@ -26,11 +28,13 @@ async function SeccionalPanel() {
   const user = await requireRole("seccional");
   const seccional = user.seccional!;
   const anio = anioActual();
-  const [matriz, ingresos, meses, comunicados] = await Promise.all([
+  const [cuota, matriz, ingresos, meses, comunicados, lista] = await Promise.all([
+    cotizarPago(2).catch(() => null),
     matrizCuotas({ anio, seccional }).catch(() => []),
     ingresosPorSeccional({ anio }).catch(() => []),
     cuotasPorMes({ anio, seccional }).catch(() => new Array(12).fill(0) as number[]),
     listarComunicados({ seccional }).catch(() => []),
+    leerContenido(["acta","convocatoria"]),
   ]);
   const mia = ingresos.find((i) => i.seccional === seccional);
   const solventes = matriz.filter((m) => m.solvente).length;
@@ -46,7 +50,7 @@ async function SeccionalPanel() {
           { k: matriz.length.toString(), v: "Socios de la seccional" },
           { k: solventes.toString(), v: `Solventes ${anio}`, nota: "12 cuotas del año pagadas" },
           { k: `Bs. ${bolivares.format(mia?.totalBs ?? 0)}`, v: `Ingresos ${anio}`, nota: `${mia?.pagosCuotas ?? 0} cuotas · ${mia?.ingresosAprobados ?? 0} nuevos ingresos` },
-          { k: convocatoriasSeccional[0]?.fecha ?? "—", v: "Próxima convocatoria" },
+          { k: lista?.find(i=>i.categoria==="convocatoria")?.fecha ?? "—", v: "Última convocatoria publicada" },
         ]}
       />
 
@@ -54,7 +58,7 @@ async function SeccionalPanel() {
         <div className="min-w-0 space-y-8 lg:col-span-2">
           <Bloque
             titulo="Socios y cuotas"
-            accion={<span className="text-xs text-muted">Registrar el pago marca el mes correspondiente</span>}
+            accion={<span className="text-xs text-muted">Cuota mensual de USD 2 a la tasa del BCV del día</span>}
           >
             {matriz.length === 0 ? (
               <p className="px-6 py-6 text-sm text-muted">
@@ -91,7 +95,7 @@ async function SeccionalPanel() {
                           {solvente && <span className="ml-2 rounded-full bg-forest-100 px-2 py-0.5 text-xs font-semibold text-forest-800">Solvente</span>}
                         </td>
                         <td className="px-6 py-3.5 text-right">
-                          <RegistrarPago socioId={socio.id} mesesPagados={mesesPagados} cuotaMensualBs={CUOTA_MENSUAL_BS} />
+                          {cuota ? <RegistrarPago socioId={socio.id} mesesPagados={mesesPagados} cuotaMensualBs={cuota.monto} /> : "Tasa BCV no disponible"}
                         </td>
                       </tr>
                     ))}
@@ -110,7 +114,7 @@ async function SeccionalPanel() {
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-forest-100">
                       <div
                         className="h-full rounded-full bg-forest-500"
-                        style={{ width: `${Math.min(100, (meses[i] / Math.max(...meses, CUOTA_MENSUAL_BS)) * 100)}%` }}
+                        style={{ width: `${Math.min(100, (meses[i] / Math.max(...meses, 1)) * 100)}%` }}
                       />
                     </div>
                     <span className="w-24 text-right tabular-nums text-forest-900/80">
@@ -125,22 +129,7 @@ async function SeccionalPanel() {
             </div>
           </Bloque>
 
-          <Bloque titulo="Convocatorias">
-            <ul className="divide-y divide-rule">
-              {convocatoriasSeccional.map((c) => (
-                <li key={c.titulo} className="flex items-center gap-5 px-6 py-4">
-                  <span className="w-16 shrink-0 whitespace-nowrap font-display text-lg leading-tight text-forest-800">{c.fecha}</span>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-forest-900">{c.titulo}</p>
-                    <p className="text-xs text-muted">{c.lugar}</p>
-                  </div>
-                  <span className="hidden rounded-full bg-sand px-2.5 py-0.5 text-xs text-forest-900/80 sm:inline">
-                    {c.tipo}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Bloque>
+          <Publicaciones lista={lista} categoria="convocatoria"/>
         </div>
 
         <div className="space-y-8">
@@ -165,19 +154,7 @@ async function SeccionalPanel() {
             )}
           </Bloque>
 
-          <Bloque titulo="Actas">
-            <ul className="divide-y divide-rule">
-              {actasSeccional.map((a) => (
-                <li key={a.titulo} className="flex items-center justify-between gap-3 px-6 py-3.5">
-                  <div>
-                    <p className="text-sm font-semibold text-forest-900">{a.titulo}</p>
-                    <p className="text-xs text-muted">{a.fecha}</p>
-                  </div>
-                  <span className="text-xs font-semibold text-forest-700">PDF</span>
-                </li>
-              ))}
-            </ul>
-          </Bloque>
+          <Publicaciones lista={lista} categoria="acta"/>
         </div>
       </div>
     </PanelShell>

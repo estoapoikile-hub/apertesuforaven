@@ -1,3 +1,4 @@
+import { Clave } from "./editor";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { logout } from "@/app/login/actions";
@@ -27,23 +28,23 @@ export function PanelShell({
       {/* Cabecera del panel */}
       <section className="relative overflow-hidden bg-forest-950 text-white">
         <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-12">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tono[user.rol]}`}
               >
                 {info.titulo}
               </span>
-              <h1 className="aparecer mt-4 text-3xl font-semibold sm:text-4xl">{titulo}</h1>
+              <h1 className="aparecer wrap-anywhere mt-4 text-3xl font-semibold sm:text-4xl">{titulo}</h1>
               <p className="mt-2 max-w-xl text-forest-100/75">{subtitulo}</p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-forest-800 font-display text-sm font-semibold text-gold-200 ring-1 ring-gold-500/40">
                   {user.iniciales}
                 </span>
-                <div className="leading-tight">
+                <div className="wrap-anywhere leading-tight">
                   <p className="font-semibold">{user.nombre}</p>
                   <p className="text-xs text-forest-100/60">{user.cargo}</p>
                 </div>
@@ -64,17 +65,20 @@ export function PanelShell({
       {/* Barra de contexto */}
       <div className="border-b border-rule bg-sand/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-forest-900/80">
-          <p>
-            <span className="font-semibold text-forest-950">Panel privado.</span>{" "}
-            Los cambios que registres aquí quedan guardados en la base de la asociación.
-          </p>
+          <nav aria-label="Panel privado" className="flex flex-wrap gap-2 font-semibold">
+            {(user.rol === "super_admin" ? [
+              ["Resumen", "/panel/admin"], ["Socios", "/panel/admin/socios"], ["Seccionales", "/panel/admin/seccionales"],
+              ["Contabilidad", "/panel/admin/contabilidad"], ["Solicitudes", "/panel/admin#solicitudes"], ["Comunicados", "/panel/admin#comunicados"], ["Contenido", "/panel/admin/contenido"]
+            ] : [["Mi panel", info.home], ...(user.socioId ? [["Mi perfil", `/panel/expedientes/${user.socioId}#editar`]] : [])]).map(([texto, ruta]) =>
+              <Link key={ruta} href={ruta} className="rounded-lg px-3 py-3 text-sm hover:bg-forest-100 focus-visible:outline-2">{texto}</Link>)}
+          </nav>
           <Link href="/login" className="font-semibold text-forest-800 underline-offset-4 hover:underline">
             Entrar con otra cuenta
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-10">{children}</div>
+      <div className="mx-auto max-w-6xl px-4 py-10">{children}{user.rol !== "socio" && <div className="mt-6 max-w-lg"><Clave /></div>}</div>
     </div>
   );
 }
@@ -137,7 +141,7 @@ export function Bloque({
 }) {
   return (
     <section data-revelar className="overflow-hidden rounded-lg border border-rule bg-paper">
-      <div className="flex items-center justify-between gap-4 border-b border-rule px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule px-6 py-4">
         <h2 className="font-display text-xl text-forest-900">{titulo}</h2>
         {accion}
       </div>
@@ -149,11 +153,11 @@ export function Bloque({
 export function PanelSkeleton() {
   return (
     <div>
-      <div className="h-[190px] bg-forest-950" />
+      <div className="h-[11.875rem] bg-forest-950" />
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid motion-safe:animate-pulse grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-[110px] bg-paper" />
+            <div key={i} className="h-[6.875rem] bg-paper" />
           ))}
         </div>
         <div className="mt-8 h-80 motion-safe:animate-pulse border border-rule bg-paper" />

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Lista } from "../../_components/lista";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth/session";
-import { listarSocios } from "@/lib/datos/socios";
+
 import { matrizCuotas } from "@/lib/datos/cuotas";
 import { anioActual } from "@/lib/datos/tipos";
 import { Bloque, PanelShell, PanelSkeleton } from "../../_components/shell";
@@ -21,64 +21,24 @@ export default function SociosAdminPage() {
 async function SociosAdmin() {
   const user = await requireRole("super_admin");
   const anio = anioActual();
-  const matriz = await matrizCuotas({ anio }).catch(() => []);
+  const matriz = await matrizCuotas({ anio }).catch(() => null);
 
   return (
     <PanelShell
       user={user}
       titulo="Socios del gremio"
-      subtitulo={`Registro nacional al ${anio}: da de alta socios y consulta su estado de cuotas.`}
+      subtitulo={`Busca una ficha, actualiza los datos del socio o consulta sus cuotas de ${anio}.`}
     >
-      <Bloque titulo="Dar de alta un socio">
+      <details className="rounded-xl border border-rule bg-paper">
+        <summary className="cursor-pointer p-5 font-semibold text-forest-800">Registrar un nuevo socio</summary>
         <AltaSocioForm />
-      </Bloque>
-
-      <div className="mt-8">
-        <Bloque titulo={`Socios registrados (${matriz.length})`} accion={<span className="text-xs text-muted">Solvente = 12 cuotas del {anio}</span>}>
-          {matriz.length === 0 ? (
-            <p className="px-6 py-6 text-sm text-muted">
-              Aún no hay socios registrados. Empieza con el formulario de arriba: cada socio
-              recibe su número (S0001, S0002…) y una cuenta de acceso con contraseña provisional.
-            </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] text-sm">
-                <thead>
-                  <tr className="border-b border-rule text-left text-xs text-muted">
-                    <th className="px-6 py-3 font-semibold">N.º</th>
-                    <th className="px-3 py-3 font-semibold">Socio</th>
-                    <th className="px-3 py-3 font-semibold">Cédula</th>
-                    <th className="px-3 py-3 font-semibold">Seccional</th>
-                    <th className="px-3 py-3 text-right font-semibold">Cuotas {anio}</th>
-                    <th className="px-6 py-3 text-right font-semibold">Estado</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-rule">
-                  {matriz.map(({ socio, mesesPagados, solvente }) => (
-                    <tr key={socio.id} className="transition hover:bg-forest-100/25">
-                      <td className="px-6 py-3 font-mono text-xs text-forest-900/80">{socio.numero_socio}</td>
-                      <td className="px-3 py-3">
-                        <Link href={`/panel/expedientes/${socio.id}`} className="font-semibold text-forest-800 underline underline-offset-2">
-                          {socio.nombre} {socio.apellido}
-                        </Link>
-                      </td>
-                      <td className="px-3 py-3 text-forest-900/75">{socio.cedula}</td>
-                      <td className="px-3 py-3 text-forest-900/75">{socio.seccional}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-forest-900/80">{mesesPagados.length}/12</td>
-                      <td className="px-6 py-3 text-right">
-                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          solvente ? "bg-forest-100 text-forest-800" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
-                        }`}>
-                          <span className={`h-1.5 w-1.5 rounded-full ${solvente ? "bg-forest-500" : "bg-amber-500"}`} />
-                          {solvente ? "Solvente" : "Pendiente"}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+      </details>
+      <div className="mt-6">
+        <Bloque titulo="Socios activos" accion={<span className="text-xs text-muted">Solvencia anual · 12 cuotas</span>}>
+          {!matriz ? <p role="alert" className="p-5">No se pudieron cargar los socios. Recarga la página.</p> :
+            matriz.length === 0 ? <p className="p-5">Aún no hay socios activos.</p> :
+            <Lista filas={matriz.map(({socio: {id,nombre,apellido,cedula,numero_socio,seccional}, mesesPagados}) =>
+              ({id,nombre,apellido,cedula,numero_socio,seccional,meses:mesesPagados.length}))}/>}
         </Bloque>
       </div>
     </PanelShell>

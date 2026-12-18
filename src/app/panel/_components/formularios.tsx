@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { darAltaSocio, nuevoComunicado, nombrarPresidente, aprobarIngreso, rechazarIngreso, type AccionEstado } from "@/app/panel/admin/acciones";
 import { registrarPagoCuota, type PagoEstado } from "@/app/panel/seccional/acciones";
-import { MESES, type FilaSolicitud } from "@/lib/datos/tipos";
+import { MESES, type FilaComunicado, type FilaSolicitud } from "@/lib/datos/tipos";
 import { SECCIONALES } from "@/lib/datos/tipos";
 
 const entrada =
@@ -61,22 +61,23 @@ export function AprobarSolicitud({ solicitud }: { solicitud: FilaSolicitud }) {
         <p className="mt-1 wrap-anywhere text-sm">Nombre de la promoción: {solicitud.perfil.nombrePromocion}</p>
       )}
       {academico && <p className="mt-1 text-xs text-forest-900/70">Perfil académico: {academico.slice(0, 140)}</p>}
-      <form action={accionAprobar} className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
+      <form action={accionAprobar} className="mt-3 grid gap-3">
         <input type="hidden" name="solicitudId" value={solicitud.id} />
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid gap-3 text-sm font-semibold sm:grid-cols-2">
+          <label>Seccional
           <select name="seccional" required aria-label="Seccional a asignar" className={entrada} defaultValue="">
             <option value="" disabled>Seccional…</option>
             {SECCIONALES.map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
-          <input name="promocion" type="number" inputMode="numeric" min={1900} max={2100} aria-label="Promoción"
-            placeholder={`Promoción${graduacion ? ` (${graduacion})` : ""}`} defaultValue={graduacion ?? ""} className={entrada} />
-          <input name="monto" required inputMode="decimal" aria-label="Importe pagado en bolívares"
-            placeholder="Bs. pagados" className={entrada} />
+          </select></label>
+          <label>Año de graduación<input name="promocion" type="number" inputMode="numeric" min={1900} max={2100} aria-label="Promoción"
+            placeholder={`Promoción${graduacion ? ` (${graduacion})` : ""}`} defaultValue={graduacion ?? ""} className={entrada} /></label>
+          <label>Especialidad<input name="especialidad" maxLength={120} className={entrada}/></label>
+          {solicitud.monto_bs != null && Number(solicitud.monto_bs) === 0 ? <span className="self-center text-sm text-forest-700">Inscripción gratuita</span> : <label>Importe pagado en Bs.<input name="monto" required inputMode="decimal" aria-label="Importe pagado en bolívares"
+            placeholder="Bs. pagados" className={entrada} /></label>}
         </div>
-        <input type="hidden" name="especialidad" value="" />
         <button type="submit" disabled={cargandoA} className={boton}>{cargandoA ? "Aprobando…" : "Aprobar"}</button>
       </form>
-      <form action={accionRechazar} className="mt-2">
+      <form action={accionRechazar} className="mt-2" onSubmit={event=>{if(!window.confirm(`¿Rechazar la solicitud de ${solicitud.nombre}?`)) event.preventDefault();}}>
         <input type="hidden" name="solicitudId" value={solicitud.id} />
         <button type="submit" disabled={cargandoR} className={botonSecundario}>
           {cargandoR ? "Rechazando…" : "Rechazar solicitud"}
@@ -154,16 +155,17 @@ export function AsignarPresidente({
   );
 }
 
-export function ComunicadoForm() {
+export function ComunicadoForm({comunicado}: {comunicado?: FilaComunicado}) {
   const [estado, accion, cargando] = useActionState<AccionEstado, FormData>(nuevoComunicado, undefined);
-  const [alcance, setAlcance] = useState("nacional");
+  const [alcance, setAlcance] = useState<string>(comunicado?.alcance ?? "nacional");
   return (
-    <form action={accion} className="grid gap-3 px-6 py-5">
+    <form action={accion} className={comunicado ? "grid gap-3 py-4" : "grid gap-3 px-6 py-5"}>
+      {comunicado && <input type="hidden" name="id" value={comunicado.id}/>}
       <label className="text-xs font-semibold text-muted">Título
-        <input name="titulo" required maxLength={160} className={entrada} /></label>
+        <input name="titulo" defaultValue={comunicado?.titulo} required maxLength={160} className={entrada} /></label>
       <label className="text-xs font-semibold text-muted">Cuerpo
-        <textarea name="cuerpo" required rows={4} maxLength={3000} className={entrada} /></label>
-      <div className="grid gap-3 sm:grid-cols-2">
+        <textarea name="cuerpo" defaultValue={comunicado?.cuerpo} required rows={4} maxLength={3000} className={entrada} /></label>
+      <div className="grid gap-3">
         <label className="text-xs font-semibold text-muted">Alcance
           <select name="alcance" value={alcance} onChange={(e) => setAlcance(e.target.value)} className={entrada}>
             <option value="nacional">Todo el gremio</option>
@@ -171,14 +173,14 @@ export function ComunicadoForm() {
           </select></label>
         {alcance === "seccional" && (
           <label className="text-xs font-semibold text-muted">Seccional
-            <select name="seccional" required className={entrada} defaultValue="">
+            <select name="seccional" required className={entrada} defaultValue={comunicado?.seccional ?? ""}>
               <option value="" disabled>Elige…</option>
               {SECCIONALES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select></label>
         )}
       </div>
       <div>
-        <button type="submit" disabled={cargando} className={boton}>{cargando ? "Publicando…" : "Publicar comunicado"}</button>
+        <button type="submit" disabled={cargando} className={boton}>{cargando ? "Guardando…" : comunicado ? "Guardar cambios" : "Publicar comunicado"}</button>
         <CredencialUnaVez estado={estado} />
       </div>
     </form>
@@ -205,7 +207,7 @@ export function RegistrarPago({
       <select name="mes" required aria-label="Mes a registrar" className={`${entrada} w-auto`} defaultValue={pendientes[0] ?? ""}>
         {pendientes.map((m) => <option key={m} value={m}>{MESES[m - 1]}</option>)}
       </select>
-      <input name="monto" required inputMode="decimal" defaultValue={cuotaMensualBs.toFixed(2)}
+      <input name="monto" readOnly value={cuotaMensualBs.toFixed(2)}
         aria-label="Monto en bolívares" className={`${entrada} w-24`} />
       <button type="submit" disabled={cargando} className={boton}>{cargando ? "…" : "Registrar pago"}</button>
       {estado?.mensaje && (

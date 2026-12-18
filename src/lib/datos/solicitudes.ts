@@ -39,17 +39,19 @@ export type AprobacionIngreso = {
 export async function aprobarSolicitud(datos: AprobacionIngreso): Promise<{ claveTemporal: string; correo: string } | null> {
   const { data: solicitud, error: errorLectura } = await servicio()
     .from("solicitudes_registro")
-    .select("id, tipo, nombre, cedula, correo, telefono, perfil, estado_pago")
+    .select("id, tipo, nombre, cedula, correo, telefono, perfil, estado_pago, monto_bs")
     .eq("id", datos.id)
     .maybeSingle();
   if (errorLectura || !solicitud) throw new Error("La solicitud no existe.");
+  const gratis = solicitud.monto_bs != null && Number(solicitud.monto_bs) === 0;
+  if (!gratis && !(datos.montoBs > 0)) throw new Error("Revisa el importe pagado.");
   if (solicitud.estado_pago !== "pendiente") throw new Error("Esta solicitud ya fue revisada.");
 
   const { error } = await servicio()
     .from("solicitudes_registro")
     .update({
       estado_pago: "aprobado",
-      monto_bs: datos.montoBs,
+      monto_bs: gratis ? 0 : datos.montoBs,
       aprobada_por: datos.aprobadaPor,
       aprobada_en: new Date().toISOString(),
     })

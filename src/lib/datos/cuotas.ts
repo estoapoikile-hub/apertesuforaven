@@ -1,10 +1,7 @@
 import "server-only";
 import type { Seccional } from "@/lib/types";
 import { servicio } from "@/lib/supabase/servicio";
-import { anioActual, MESES, numero, type FilaCuota, type FilaSocio } from "./tipos";
-
-/** Cuota mensual por defecto, en bolívares. El registro permite ajustarla. */
-export const CUOTA_MENSUAL_BS = 50;
+import { anioActual, MESES, numero, type FilaCuota } from "./tipos";
 
 export async function registrarPago(datos: {
   socioId: string;
@@ -49,7 +46,7 @@ export async function estadoCuotas(socioId: string, anio = anioActual()): Promis
 /** Matriz socio × meses del año. `solvente` = los 12 meses pagados. */
 export async function matrizCuotas(opciones: { anio?: number; seccional?: Seccional } = {}) {
   const anio = opciones.anio ?? anioActual();
-  let socios = await listarSociosParaCuotas(opciones);
+  const socios = await listarSociosParaCuotas(opciones);
   const { data, error } = await servicio()
     .from("cuotas")
     .select("socio_id, mes, monto_bs, pagado_en")

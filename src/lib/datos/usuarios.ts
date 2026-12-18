@@ -46,10 +46,11 @@ export async function crearCuentaSocio(socio: {
 export async function asignarPresidente(seccional: Seccional, socioId: string): Promise<CuentaCreada> {
   const { data: socio } = await servicio()
     .from("socios")
-    .select("id, correo, nombre, apellido, activo")
+    .select("id, correo, nombre, apellido, activo, seccional")
     .eq("id", socioId)
     .maybeSingle();
   if (!socio) throw new Error("El socio seleccionado no existe.");
+  if (socio.seccional !== seccional) throw new Error("El socio no pertenece a esta seccional.");
   if (!socio.activo) throw new Error("El socio seleccionado está inactivo.");
 
   // Bajar al presidente actual de la seccional, si hay otro.

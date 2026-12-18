@@ -5,7 +5,7 @@ import { Formulario } from "./formulario";
 import { PagoMovil } from "./pago-movil";
 
 export type Tipo = "recenso" | "nuevo-ingreso";
-export type Recibo = { referencia: string; tipo: Tipo; requierePago: boolean };
+export type Recibo = { referencia: string; tipo: Tipo; estado?: string; requierePago: boolean };
 
 const clave = "apertesuforaven.registro.pendiente";
 
@@ -32,7 +32,7 @@ function interpretarRecibo(texto: string | null): Recibo | null {
     const valor = JSON.parse(texto);
     return valor && (valor.tipo === "recenso" || valor.tipo === "nuevo-ingreso") && typeof valor.referencia === "string" && valor.referencia
       && typeof valor.requierePago === "boolean"
-      ? { tipo: valor.tipo, referencia: valor.referencia, requierePago: valor.requierePago }
+      ? { tipo: valor.tipo, referencia: valor.referencia, estado: valor.estado, requierePago: false }
       : null;
   } catch { return null; }
 }
@@ -65,7 +65,7 @@ function RetomarPago({ continuar }: { continuar: (recibo: Recibo) => void }) {
         setError(datos.error || "No pudimos recuperar la solicitud. Comprueba la referencia y vuelve a intentarlo.");
         return;
       }
-      continuar({ referencia, tipo: datos.tipo, requierePago: true });
+      continuar({ referencia, tipo: datos.tipo, requierePago: false, estado: datos.estadoPago });
     } catch {
       if (!controlador.signal.aborted) setError("No pudimos consultar la referencia. Revisa tu conexión y vuelve a intentarlo.");
     } finally {
@@ -79,7 +79,7 @@ function RetomarPago({ continuar }: { continuar: (recibo: Recibo) => void }) {
       <button type="button" className="registro-enlace" aria-expanded={abierto} aria-controls="retomar-pago" disabled={buscando} onClick={() => {
         setAbierto(!abierto);
         if (!abierto) requestAnimationFrame(() => campo.current?.focus());
-      }}>Retomar un pago con mi referencia</button>
+      }}>Consultar mi solicitud con la referencia</button>
       <div id="retomar-pago">
         {abierto && <form onSubmit={buscar}>
           <label className="registro-campo">
@@ -91,18 +91,18 @@ function RetomarPago({ continuar }: { continuar: (recibo: Recibo) => void }) {
             <small id="referencia-ayuda">Copia el código que recibiste al guardar tu ficha. Empieza por APF- y tiene 16 caracteres después del guion.</small>
           </label>
           {error && <p className="registro-error" role="alert">{error}</p>}
-          <button type="submit" className="registro-accion" disabled={buscando}>{buscando ? "Buscando solicitud…" : "Continuar al pago"}</button>
+          <button type="submit" className="registro-accion" disabled={buscando}>{buscando ? "Buscando solicitud…" : "Consultar solicitud"}</button>
         </form>}
       </div>
     </div>
   );
 }
 
-function ConfirmacionCenso({ recibo: { referencia }, reiniciar }: { recibo: Recibo; reiniciar: () => void }) {
+function ConfirmacionCenso({ recibo: { referencia, estado, tipo }, reiniciar }: { recibo: Recibo; reiniciar: () => void }) {
   return (
     <section className="registro-pago" aria-live="polite">
-      <h2>Tu censo quedó registrado</h2>
-      <p>Como re censo de socio, este trámite no requiere pago. Conserva tu referencia de solicitud <strong>{referencia}</strong> por si necesitas consultarla.</p>
+      <h2>{estado === "rechazado" ? "Solicitud rechazada" : estado === "aprobado" ? "Solicitud aprobada" : tipo === "recenso" ? "Tu censo quedó registrado" : "Solicitud en revisión"}</h2>
+      <p>Este trámite es gratuito. Conserva tu referencia de solicitud <strong>{referencia}</strong> por si necesitas consultarla.</p>
       <button type="button" className="registro-accion" onClick={reiniciar}>Iniciar otro censo</button>
     </section>
   );
@@ -137,7 +137,7 @@ export function Registro() {
   return (
     <section className="registro">
       <ol className="registro-pasos" aria-label="Pasos del censo">
-        {["Ficha del censo", "Pago Móvil"].map((nombre, index) => (
+        {["Ficha del censo", "Confirmación"].map((nombre, index) => (
           <li key={nombre} aria-current={paso === index + 1 ? "step" : undefined} data-activo={paso >= index + 1}>
             <span>{index + 1}</span>{nombre}
           </li>
@@ -151,9 +151,11 @@ export function Registro() {
       ) : (
         <>
           <p className="registro-intro">
-            Completa la ficha del censo gremial de APERTESUFORAVEN. Si ya eres socio y solo vas a actualizar tus datos,
-            marca <strong>Re censo</strong>: no requiere pago. Si estás solicitando tu ingreso, el trámite tiene un costo
-            de <strong>USD 5</strong> en bolívares a la tasa del BCV del día.
+            <strong>Por ahora, el nuevo ingreso y el recenso son gratuitos.</strong> Aún no hay una cuenta disponible para recibir pagos.
+          </p>
+          <p className="registro-intro">
+            La inscripción habitual de <strong>USD 5</strong> está temporalmente exonerada.
+            La cuota mensual de sostenimiento es de <strong>USD 2</strong>. Ambos importes se calculan en bolívares a la tasa del BCV del día.
           </p>
           <Formulario recibido={continuar} />
           <RetomarPago continuar={continuar} />

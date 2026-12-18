@@ -27,13 +27,13 @@ async function ContabilidadAdmin() {
     <PanelShell
       user={user}
       titulo="Contabilidad nacional"
-      subtitulo={`Ingresos del gremio en ${anio}: cuotas mensuales de socios y tasas de nuevo ingreso (USD 5).`}
+      subtitulo={`Ingresos del gremio en ${anio}: cuotas de sostenimiento y pagos de inscripción. Los registros gratuitos quedan excluidos.`}
     >
       <Kpis
         items={[
           { k: `Bs. ${bolivares.format(nacional.totalBs)}`, v: "Ingresos totales del año" },
           { k: `Bs. ${bolivares.format(nacional.cuotasBs)}`, v: "Por cuotas mensuales", nota: `${nacional.pagosCuotas} pagos registrados` },
-          { k: `Bs. ${bolivares.format(nacional.tasasBs)}`, v: "Por nuevos ingresos", nota: `${nacional.ingresosAprobados} aprobados (USD 5 c/u)` },
+          { k: `Bs. ${bolivares.format(nacional.tasasBs)}`, v: "Por nuevos ingresos", nota: `${nacional.ingresosAprobados} pagos registrados` },
           { k: ingresos.filter((i) => i.totalBs > 0).length.toString(), v: "Seccionales con ingresos" },
         ]}
       />
@@ -41,7 +41,7 @@ async function ContabilidadAdmin() {
       <div className="mt-8">
         <Bloque titulo={`Desglose por seccional · ${anio}`}>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
+            <table className="w-full min-w-[40rem] text-sm">
               <thead>
                 <tr className="border-b border-rule text-left text-xs text-muted">
                   <th className="px-6 py-3 font-semibold">Seccional</th>

@@ -13,10 +13,12 @@ function tablaRegistro() {
 
 export async function guardarSolicitud(solicitud: Solicitud): Promise<string> {
   const tabla = tablaRegistro();
-  // El re censo de socios es gratuito: entra como aprobado; el nuevo ingreso queda pendiente de tesorería.
+  // El importe cero conserva la exoneración aunque se habiliten los cobros más adelante.
+  // Los nuevos ingresos siguen pendientes de revisión administrativa.
   const { error } = await tabla.insert({
     ...solicitud,
     titulo: "\\x" + solicitud.titulo.toString("hex"),
+    monto_bs: 0,
     estado_pago: solicitud.tipo === "recenso" ? "aprobado" : "pendiente",
   });
   if (!error) return solicitud.referencia;
