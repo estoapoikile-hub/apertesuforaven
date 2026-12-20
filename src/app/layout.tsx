@@ -7,6 +7,7 @@ import { Marca } from "@/components/marca";
 import { EntradasScroll } from "@/components/entradas-scroll";
 import { ChatAyuda } from "@/components/chat-ayuda";
 import "./globals.css";
+import { openGraph } from "@/lib/open-graph";
 
 const montserrat = localFont({
   src: "./fuentes/Montserrat.woff2",
@@ -16,6 +17,9 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://apertesuforaven.com"),
+  openGraph,
+  twitter: { card: "summary_large_image", images: openGraph.images },
   title: `APERTESUFORAVEN — ${nombreAsociacion}`,
   description:
     `${nombreAsociacion}. Directorio público, seccionales regionales y acceso para socios.`,

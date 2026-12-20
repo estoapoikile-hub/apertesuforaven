@@ -7,6 +7,16 @@ import { ListaEntradas } from "@/components/lista-entradas";
 import { AvisoRecenso } from "@/components/aviso-recenso";
 import { paisajes } from "@/lib/paisajes";
 import { rolInfo } from "@/lib/auth/roles";
+import { openGraph } from "@/lib/open-graph";
+
+export const metadata = {
+  openGraph: {
+    ...openGraph,
+    url: "/",
+    title: "APERTESUFORAVEN | Gremio forestal y ambiental de Venezuela",
+    description: "Regístrate en el gremio, consulta el directorio de socios y encuentra tu seccional.",
+  },
+};
 
 const timeline = [
   {
