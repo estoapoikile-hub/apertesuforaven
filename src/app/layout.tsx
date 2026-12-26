@@ -62,11 +62,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <footer className="mt-24 bg-forest-950 text-forest-100">
           <div className="mx-auto max-w-6xl px-4 py-14">
-            <div data-secuencia className="grid gap-10 md:grid-cols-4">
-              <div className="md:col-span-2">
+            <div data-secuencia className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.2fr_1fr]">
+              <div className="min-w-0">
                 <Marca claro />
                 <p className="mt-5 max-w-sm text-sm leading-relaxed text-forest-100/75">
-                  {nombreAsociacion}. Egresados de la Escuela Técnica Superior Forestal
+                  Egresados de la Escuela Técnica Superior Forestal
                   de la Universidad de Los Andes, en Mérida.
                 </p>
               </div>
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li><Link href="/registro" className="hover:text-white">Censo gremial</Link></li>
                   <li><Link href="/directorio" className="hover:text-white">Directorio público</Link></li>
                   <li><Link href="/seccionales" className="hover:text-white">Seccionales</Link></li>
-                  <li><Link href="/presidentes" className="hover:text-white">Presidentes · Archivo parcial en actualización</Link></li>
+                  <li><Link href="/presidentes" className="hover:text-white">Archivo de presidentes</Link></li>
                   <li><Link href="/nosotros" className="hover:text-white">Nosotros</Link></li>
                   <li><Link href="/blog" className="hover:text-white">Blog forestal</Link></li>
                   <li><Link href="/login" className="hover:text-white">Entrar a mi panel</Link></li>
@@ -101,13 +101,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li>Chorros de Milla, Mérida</li>
                 </ul>
               </div>
+              <nav aria-label="Información y seguridad" className="flex flex-col items-start gap-3 text-sm">
+                <p className="mb-1 font-semibold text-gold-500">Información y seguridad</p>
+                <Link href="/privacidad">Privacidad</Link>
+                <Link href="/cookies">Cookies</Link>
+                <Link href="/terminos">Términos de uso</Link>
+                <Link href="/seguridad">Seguridad y reportes</Link>
+                <Link href="/creditos-fotograficos">Créditos fotográficos</Link>
+              </nav>
             </div>
 
-            <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-forest-100/60 sm:flex-row sm:justify-between">
+            <div className="mt-12 flex flex-col gap-2 pb-14 text-xs text-forest-100/80 sm:flex-row sm:flex-wrap sm:justify-between">
               <p>© 2026 APERTESUFORAVEN. Todos los derechos reservados.</p>
               <a
                 href="https://nuwa.work"
-                className="w-fit shrink-0 underline underline-offset-4 hover:text-white"
+                className="w-fit shrink-0 font-semibold hover:text-white"
               >
                 desarrollado por Nuwa
               </a>
