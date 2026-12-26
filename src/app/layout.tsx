@@ -105,6 +105,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
             <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-forest-100/60 sm:flex-row sm:justify-between">
               <p>© 2026 APERTESUFORAVEN. Todos los derechos reservados.</p>
+              <a
+                href="https://nuwa.work"
+                className="w-fit shrink-0 underline underline-offset-4 hover:text-white"
+              >
+                desarrollado por Nuwa
+              </a>
               <p>8°37′ N, 71°09′ O</p>
             </div>
           </div>
